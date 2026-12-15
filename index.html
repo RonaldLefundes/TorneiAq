@@ -93,6 +93,45 @@ tr.out td{color:var(--mut)}
 </main>
 
 <style>
+.perc{padding:0 0 24px}
+.perc h3{font-size:20px;font-family:"Barlow Condensed",Inter,sans-serif;margin:22px 0 4px}
+#chart{display:block;width:100%;height:280px}
+#chart text{font:600 12px Inter,sans-serif;fill:var(--mut)}
+#chart .nm{font-weight:700}
+.paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px}
+.pc{border:1px solid var(--line);border-radius:12px;padding:12px}
+.pc header{display:flex;align-items:center;gap:8px;font-weight:700}
+.pc header span{margin-left:auto;font:700 22px "Barlow Condensed",Inter,sans-serif}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st{font-size:13px;padding:4px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.st b{margin-right:4px}
+.st.V{background:#0f5c32;color:#fff;border-color:#0f5c32}
+.st.E{background:#d9a400;color:#1a1500;border-color:#d9a400}
+.st.D{background:#b42318;color:#fff;border-color:#b42318}
+.st.k{border-style:dashed}
+.st.camp{background:var(--acc);color:#1a1500;border-color:var(--acc);font-weight:700}
+#cross th,#cross td{min-width:52px;font-size:14px}
+#cross td.me{background:var(--line)}
+#cross td.V{color:#fff;background:#0f5c32;font-weight:700}
+#cross td.E{color:#1a1500;background:#e9c74a;font-weight:700}
+#cross td.D{color:#fff;background:#b42318;font-weight:700}
+</style>
+<section class="wrap perc">
+  <div class="panel">
+    <h2>Percurso dos times</h2>
+    <p class="lead">Pontos somados a cada rodada e o caminho de cada time, jogo a jogo, até o mata-mata.</p>
+    <svg id="chart" role="img" aria-label="Pontos acumulados por rodada"></svg>
+    <h3>Jogo a jogo</h3>
+    <p class="lead">Verde é vitória, amarelo é empate e vermelho é derrota. Em branco, os jogos que ainda vão acontecer.</p>
+    <div class="paths" id="paths"></div>
+    <h3>Quadro de confrontos</h3>
+    <p class="lead">Leia pela linha: o placar é do time da linha contra o time da coluna.</p>
+    <div class="scroll"><table id="cross"></table></div>
+  </div>
+</section>
+
+<style>
 .ko{background:var(--pitch);color:#fff;padding:28px 0 32px}
 .ko h2{color:#fff}
 .ko .lead{color:#d6eadc}
@@ -242,9 +281,50 @@ function render(){
     ?`Chaveamento provisório: muda conforme a tabela. Faltam ${left} jogo${left>1?'s':''} para fechar os classificados${outTxt?' · hoje fora: '+outTxt:''}.`
     :`Classificados definidos${outTxt?' · eliminado'+(out.length>1?'s':'')+': '+outTxt:''}. Que vença o melhor!`;
   const w1=setMatch('s1',n[0],n[3],'1º','4º'),w2=setMatch('s2',n[1],n[2],'2º','3º'),wf=setMatch('f',w1,w2);
+  drawPerc(st,{s1:[n[0],n[3],w1],s2:[n[1],n[2],w2],f:[w1,w2,wf]},left);
   $('champ').textContent=wf?nm(wf):'?';
   $('champLine').style.display=wf?'block':'none';$('champLine').textContent=wf?`🏆 ${nm(wf)} é o campeão!`:'';
   document.title=S.name||'Campeonato';
+}
+const COL=['#e63946','#1d4ed8','#e09000','#0d9488','#9333ea','#db2777','#65a30d','#0891b2','#ea580c','#64748b'];
+const col=id=>COL[S.teams.findIndex(t=>t.id===id)%COL.length];
+const outcome=(a,b)=>a>b?'V':a<b?'D':'E';
+function journey(id){
+  return rounds().map((m,i)=>{const g=m.find(p=>p.includes(id));if(!g)return null;const o=g[0]===id?g[1]:g[0],r=res(id,o);
+    return {r:i+1,o,res:r,out:r?outcome(r[0],r[1]):null}}).filter(Boolean);
+}
+let lastSeries=[];
+function drawChart(){
+  const svg=$('chart'),W=svg.clientWidth||600,H=280,L=30,R=96,T=14,B=30,nR=rounds().length;
+  const series=lastSeries,maxP=Math.max(3,...series.map(s=>s.pts.at(-1)[1]));
+  const top=Math.ceil(maxP/3)*3,x=r=>L+r/nR*(W-L-R),y=p=>T+(1-p/top)*(H-T-B);
+  let h='';
+  for(let p=0;p<=top;p+=3)h+=`<line x1="${L}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-6}" y="${y(p)+4}" text-anchor="end">${p}</text>`;
+  for(let r=0;r<=nR;r++)h+=`<text x="${x(r)}" y="${H-8}" text-anchor="middle">${r?'R'+r:'início'}</text>`;
+  const labs=series.map(s=>{const[r,p]=s.pts.at(-1);return {s,x:x(r),y:y(p)}}).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+  let lim=H-B-6;for(let i=labs.length-1;i>=0;i--){if(labs[i].y>lim)labs[i].y=lim;lim=labs[i].y-15}
+  series.forEach(s=>{h+=`<polyline fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round" points="${s.pts.map(([r,p])=>x(r)+','+y(p)).join(' ')}"/>`+
+    s.pts.map(([r,p])=>`<circle cx="${x(r)}" cy="${y(p)}" r="4" fill="${s.c}"/>`).join('')});
+  labs.forEach(l=>{h+=`<text class="nm" x="${l.x+8}" y="${l.y+4}" style="fill:${l.s.c}">${esc(l.s.n)} ${l.s.pts.at(-1)[1]}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+}
+const chartRO=new ResizeObserver(drawChart);chartRO.observe($('chart'));
+function drawPerc(st,ko,left){
+  lastSeries=st.map(t=>{let c=0;const pts=[[0,0]];journey(t.id).forEach(j=>{if(j.res){c+=j.out==='V'?3:j.out==='E'?1:0;pts.push([j.r,c])}});return {n:t.n,c:col(t.id),pts}});
+  drawChart();
+  const kst=(id,k,lab)=>{const[A,B,w]=ko[k];if(id!==A&&id!==B)return '';const o=id===A?B:A;
+    const cls=w?(w===id?'V':'D'):'';const tag=k==='f'&&w===id?'camp':cls;
+    return `<span class="st k ${tag}"><b>${lab}</b>${o?'× '+esc(nm(o)):'aguardando'}${w?(w===id?(k==='f'?' · campeão':' · avançou'):' · eliminado'):''}</span>`};
+  $('paths').innerHTML=st.map((t,i)=>{
+    const steps=journey(t.id).map(j=>`<span class="st ${j.out||''}"><b>R${j.r}</b>${j.res?j.res[0]+'×'+j.res[1]:'–'} ${esc(nm(j.o))}</span>`).join('');
+    let ks='';if(!left&&i>=4)ks=`<span class="st k D"><b>Fim</b>fora das semis</span>`;
+    else if(i<4)ks=kst(t.id,'s1','Semi')+kst(t.id,'s2','Semi')+kst(t.id,'f','Final');
+    return `<div class="pc"><header><i class="dot" style="background:${col(t.id)}"></i>${i+1}º ${esc(t.n)}<span>${t.p} pts</span></header><div class="steps">${steps}${ks}</div></div>`}).join('');
+  const ab=s=>esc(s.slice(0,3));
+  $('cross').innerHTML=`<thead><tr><th class="n"></th>${S.teams.map(t=>`<th title="${esc(t.n)}">${ab(t.n)}</th>`).join('')}</tr></thead><tbody>`+
+    S.teams.map(a=>`<tr><td class="n"><b>${esc(a.n)}</b></td>${S.teams.map(b=>{if(a.id===b.id)return '<td class="me"></td>';const r=res(a.id,b.id);
+      return r?`<td class="${outcome(r[0],r[1])}">${r[0]}–${r[1]}</td>`:'<td>·</td>'}).join('')}</tr>`).join('')+'</tbody>';
 }
 function full(){$('cupName').value=S.name;drawTeams();drawGames();drawKO();render()}
 
