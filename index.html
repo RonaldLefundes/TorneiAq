@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copa DM</title>
+<meta name="claude:search" content="Modelo de painel para campeonato entre amigos: pontos corridos, semifinais e final. Você dá nome à copa, cadastra os times, lança os placares e a classificação e o chaveamento se atualizam sozinhos, com pênaltis em caso de empate. Visual de placar de futebol em verde gramado com destaque amarelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0c1a12);--card:light-dark(#fff,#13261a);--ink:light-dark(#0f1a13,#eef5ef);--mut:light-dark(#5b6b60,#9db3a3);--line:light-dark(#dfe7e0,#22392a);--pitch:#0f5c32;--acc:#ffd21f;--win:light-dark(#0f5c32,#7fe0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.cup{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:28px}
+.lead{color:var(--mut);margin:4px 0 14px;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=number]{width:52px;height:44px;font:700 20px "Barlow Condensed",Inter,sans-serif;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pitch);color:#fff;padding:24px 0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 60px,transparent 60px 120px)}
+.cup{display:block;width:100%;font-size:clamp(38px,8vw,56px);background:transparent;color:#fff;border:0;border-bottom:2px dashed rgba(255,255,255,.35);border-radius:0;padding:2px 0}
+.cup:focus{border-bottom-color:var(--acc);outline:none}
+.hint{font-size:13px;color:#cfe5d6;margin:6px 0 0}
+.champLine{font:700 22px "Barlow Condensed",Inter,sans-serif;color:var(--acc);margin:8px 0 0;display:none}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px}
+.stats div{display:flex;flex-direction:column}
+.stats .big{font-size:34px;color:var(--acc)}
+.stats span{font-size:14px;color:#d6eadc}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <input class="cup" id="cupName" value="Copa DM" maxlength="40" aria-label="Nome do campeonato">
+    <p class="hint">Toque no nome para editar.</p>
+    <p class="champLine" id="champLine"></p>
+    <div class="stats">
+      <div><b class="big" id="stLeader">—</b><span>lidera a tabela</span></div>
+      <div><b class="big" id="stLeft">—</b><span>jogos até o mata-mata</span></div>
+      <div><b class="big" id="stGoals">—</b><span>gols no campeonato</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.game .t{font-weight:600;overflow-wrap:anywhere}
+.game .t.r{text-align:right}
+.game .x{color:var(--mut);font-weight:700}
+.game .t.w{color:var(--win);font-weight:700}
+.game.done input{background:transparent}
+.rd{font-size:13px;color:var(--mut);margin:16px 0 2px;font-weight:600}
+.rd:first-child{margin-top:0}
+.rd b{color:var(--win)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:left}
+td.p{font-weight:700;font-size:18px}
+tr.q td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+tr.out td{color:var(--mut)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--win)}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+</style>
+<main class="wrap main">
+  <section class="panel">
+    <h2>Jogos</h2>
+    <p class="lead">Cada time enfrenta todos os outros uma vez. Digite o placar assim que o jogo terminar — a tabela e o mata-mata se ajustam na hora.</p>
+    <div id="games"></div>
+  </section>
+  <section class="panel">
+    <h2>Classificação</h2>
+    <p class="lead">Os 4 primeiros (faixa amarela) avançam para as semifinais.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th class="n">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+    </div>
+    <p class="note">P pontos · J jogos · V vitórias · E empates · D derrotas · GP gols pró · GC gols contra · SG saldo. Vitória vale 3, empate 1. Desempate: vitórias, saldo, gols pró e confronto direto.</p>
+  </section>
+</main>
+
+<style>
+.ko{background:var(--pitch);color:#fff;padding:28px 0 32px}
+.ko h2{color:#fff}
+.ko .lead{color:#d6eadc}
+.bracket{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center}
+@media(min-width:760px){.bracket{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr)}}
+.semis{display:grid;gap:16px}
+.match{background:#fff;color:#0f1a13;border-radius:14px;padding:12px 14px}
+.match h3{margin:0 0 6px;font-size:13px;color:#5b6b60;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 0}
+.row .t{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.row .t small{font-weight:600;color:#5b6b60;font-size:13px;margin-left:6px}
+.row.w .t{color:#0f5c32}
+.row.w .t::after{content:" ✓"}
+.match input{background:#f4f7f2;color:#0f1a13;border-color:#dfe7e0}
+.pens{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed #cfd9d1;font-size:14px;color:#5b6b60}
+.pens.on{display:block}
+.pens .row .t{font-size:15px;font-weight:600}
+.final{border:3px solid var(--acc)}
+.champ{text-align:center;padding:18px 12px;border-radius:14px;background:var(--acc);color:#1a1500}
+.champ .big{font-size:40px;overflow-wrap:anywhere}
+.champ span{display:block;font-size:14px;font-weight:600}
+.locked{opacity:.6}
+</style>
+<section class="ko">
+  <div class="wrap">
+    <h2>Mata-mata</h2>
+    <p class="lead" id="koSub"></p>
+    <div class="bracket">
+      <div class="semis">
+        <div class="match" id="m-s1"></div>
+        <div class="match" id="m-s2"></div>
+      </div>
+      <div class="match final" id="m-f"></div>
+      <div class="champ"><span>Campeão</span><b class="big" id="champ">?</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.setup{padding:24px 0 40px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0}
+.team{display:flex;gap:8px}
+.team input{flex:1;height:44px;font:600 16px Inter,sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.team button{width:44px;padding:0;color:var(--mut)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.warn{background:var(--acc);color:#1a1500;border-color:var(--acc);font-weight:600}
+</style>
+<section class="wrap setup">
+  <div class="panel">
+    <h2>Times e ajustes</h2>
+    <p class="lead">Renomeie, inclua ou retire times (de 4 a 10). Os jogos se reorganizam sozinhos e os placares dos confrontos que continuam são mantidos.</p>
+    <div class="teams" id="teams"></div>
+    <div class="actions">
+      <button id="addTeam" type="button">+ Adicionar time</button>
+      <button id="undo" type="button">Desfazer</button>
+      <button id="clear" type="button">Apagar placares</button>
+      <button id="fresh" type="button">Começar campeonato novo</button>
+    </div>
+    <p class="note">Tudo fica salvo neste navegador, neste aparelho. Quem abrir o link em outro aparelho vê o modelo inicial.</p>
+  </div>
+</section>
+
+<script>
+{
+const KEY='copa-v2',OLD='camp5-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>v===''||v==null?null:+v;
+const pk=(x,y)=>[x,y].sort().join('|');
+const emptyKO=()=>({s1:{a:'',b:'',pa:'',pb:''},s2:{a:'',b:'',pa:'',pb:''},f:{a:'',b:'',pa:'',pb:''}});
+function demo(){
+  const s={name:'Copa DM',seq:5,teams:[{id:'t1',n:'Danilo'},{id:'t2',n:'Ronald'},{id:'t3',n:'Hian'},{id:'t4',n:'Jônatas'},{id:'t5',n:'Lucas'}],sc:{},ko:emptyKO()};
+  [['t2',2,'t3',0],['t2',2,'t5',1],['t1',3,'t4',1],['t3',2,'t5',1]].forEach(([x,a,y,b])=>s.sc[pk(x,y)]={[x]:String(a),[y]:String(b)});
+  return s;
+}
+function blank(){return {name:'Meu campeonato',seq:4,teams:[1,2,3,4].map(i=>({id:'t'+i,n:'Time '+i})),sc:{},ko:emptyKO()}}
+let S=demo(),hist=[];
+try{
+  const v=JSON.parse(localStorage.getItem(KEY));
+  if(v&&v.teams)S=v;
+  else{const o=JSON.parse(localStorage.getItem(OLD));
+    if(o){const id={Danilo:'t1',Ronald:'t2',Ian:'t3',Hian:'t3','Jônatas':'t4',Lucas:'t5'};
+      const old=[['g1','Ronald','Ian'],['g2','Ronald','Lucas'],['g3','Danilo','Jônatas'],['g4','Ian','Lucas'],['g5','Danilo','Ronald'],['g6','Ian','Jônatas'],['g7','Lucas','Jônatas'],['g8','Danilo','Ian'],['g9','Ronald','Jônatas'],['g10','Danilo','Lucas']];
+      old.forEach(([g,a,b])=>{const r=o[g];if(r){const x=id[a],y=id[b];S.sc[pk(x,y)]={[x]:r.a??'',[y]:r.b??''}}});
+      ['s1','s2','f'].forEach(k=>{if(o[k])S.ko[k]=Object.assign(emptyKO()[k],o[k])});}}
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()};
+const nm=id=>(S.teams.find(t=>t.id===id)||{}).n||'?';
+
+function rounds(){const a=S.teams.map(t=>t.id);if(a.length%2)a.push(null);const n=a.length,out=[];
+  for(let r=0;r<n-1;r++){const m=[];for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x&&y)m.push(r%2?[y,x]:[x,y])}out.push(m);a.splice(1,0,a.pop())}
+  return out}
+const res=(x,y)=>{const r=S.sc[pk(x,y)];if(!r)return null;const a=num(r[x]),b=num(r[y]);return a===null||b===null?null:[a,b]};
+const allPairs=()=>rounds().flat();
+
+const inp=(k,f,val,lab)=>`<input type="number" min="0" inputmode="numeric" data-k="${k}" data-f="${f}" value="${esc(val??'')}" aria-label="${esc(lab)}">`;
+
+function drawGames(){
+  $('games').innerHTML=rounds().map((m,i)=>`<div class="rd" id="rd${i}">Rodada ${i+1}</div>`+m.map(([x,y])=>{const k=pk(x,y),r=S.sc[k]||{};
+    return `<div class="game" data-g="${k}" data-x="${x}" data-y="${y}"><span class="t r" data-n="${x}">${esc(nm(x))}</span>${inp(k,x,r[x],'gols de '+nm(x))}<span class="x">×</span>${inp(k,y,r[y],'gols de '+nm(y))}<span class="t" data-n="${y}">${esc(nm(y))}</span></div>`}).join('')).join('');
+}
+function drawTeams(){
+  $('teams').innerHTML=S.teams.map(t=>`<div class="team"><input data-team="${t.id}" value="${esc(t.n)}" maxlength="24" aria-label="Nome do time"><button type="button" data-del="${t.id}" aria-label="Retirar ${esc(t.n)}" ${S.teams.length<=4?'disabled':''}>✕</button></div>`).join('');
+  $('addTeam').disabled=S.teams.length>=10;
+}
+function koHTML(k,title){return `<h3>${title}</h3>
+  <div class="row" id="${k}-ra"><span class="t" id="${k}-na"></span>${inp('ko.'+k,'a',S.ko[k].a,'gols')}</div>
+  <div class="row" id="${k}-rb"><span class="t" id="${k}-nb"></span>${inp('ko.'+k,'b',S.ko[k].b,'gols')}</div>
+  <div class="pens" id="${k}-pens">Empatou — decide nos pênaltis:
+    <div class="row"><span class="t" id="${k}-pna"></span>${inp('ko.'+k,'pa',S.ko[k].pa,'pênaltis')}</div>
+    <div class="row"><span class="t" id="${k}-pnb"></span>${inp('ko.'+k,'pb',S.ko[k].pb,'pênaltis')}</div></div>`}
+function drawKO(){$('m-s1').innerHTML=koHTML('s1','Semifinal 1 · 1º contra 4º');$('m-s2').innerHTML=koHTML('s2','Semifinal 2 · 2º contra 3º');$('m-f').innerHTML=koHTML('f','Final')}
+
+function standings(){
+  const T={};S.teams.forEach(t=>T[t.id]={id:t.id,n:t.n,p:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
+  allPairs().forEach(([x,y])=>{const r=res(x,y);if(!r)return;const[a,b]=r,A=T[x],B=T[y];
+    A.j++;B.j++;A.gp+=a;A.gc+=b;B.gp+=b;B.gc+=a;
+    if(a>b){A.v++;A.p+=3;B.d++}else if(a<b){B.v++;B.p+=3;A.d++}else{A.e++;B.e++;A.p++;B.p++}});
+  const h2h=(x,y)=>{const r=res(x,y);return r?r[1]-r[0]:0};
+  const ord=S.teams.map(t=>t.id);
+  return Object.values(T).sort((x,y)=>y.p-x.p||y.v-x.v||(y.gp-y.gc)-(x.gp-x.gc)||y.gp-x.gp||h2h(x.id,y.id)||ord.indexOf(x.id)-ord.indexOf(y.id));
+}
+function winner(k,A,B){const m=S.ko[k],a=num(m.a),b=num(m.b);if(a===null||b===null)return null;
+  if(a!==b)return a>b?A:B;const pa=num(m.pa),pb=num(m.pb);if(pa===null||pb===null||pa===pb)return null;return pa>pb?A:B}
+function setMatch(k,A,B,AL,BL){
+  const lab=(id,l)=>id?esc(nm(id))+(l?`<small>${l}</small>`:''):'A definir';
+  $(k+'-na').innerHTML=lab(A,AL);$(k+'-nb').innerHTML=lab(B,BL);
+  $(k+'-pna').textContent=A?nm(A):'—';$(k+'-pnb').textContent=B?nm(B):'—';
+  const a=num(S.ko[k].a),b=num(S.ko[k].b);$(k+'-pens').classList.toggle('on',a!==null&&a===b);
+  const w=A&&B?winner(k,A,B):null;
+  $(k+'-ra').classList.toggle('w',!!w&&w===A);$(k+'-rb').classList.toggle('w',!!w&&w===B);
+  $('m-'+k).classList.toggle('locked',!(A&&B));return w;
+}
+
+function render(){
+  const st=standings(),pairs=allPairs(),left=pairs.filter(([x,y])=>!res(x,y)).length,maxP=Math.max(3,...st.map(t=>t.p));
+  $('table').innerHTML=st.map((t,i)=>`<tr class="${i<4?'q':'out'}"><td>${i+1}º</td><td class="n"><b>${esc(t.n)}</b><div class="bar"><i style="width:${t.p/maxP*100}%"></i></div></td><td class="p">${t.p}</td><td>${t.j}</td><td>${t.v}</td><td>${t.e}</td><td>${t.d}</td><td>${t.gp}</td><td>${t.gc}</td><td>${t.gp-t.gc>0?'+':''}${t.gp-t.gc}</td></tr>`).join('');
+  document.querySelectorAll('.game').forEach(g=>{const x=g.dataset.x,y=g.dataset.y,r=res(x,y);g.classList.toggle('done',!!r);
+    g.querySelector(`[data-n="${x}"]`).classList.toggle('w',!!r&&r[0]>r[1]);g.querySelector(`[data-n="${y}"]`).classList.toggle('w',!!r&&r[1]>r[0])});
+  rounds().forEach((m,i)=>{const el=$('rd'+i),ok=m.every(([x,y])=>res(x,y));if(el)el.innerHTML=`Rodada ${i+1}${ok?' · <b>concluída</b>':''}`});
+  const goals=pairs.reduce((s,[x,y])=>{const r=res(x,y);return s+(r?r[0]+r[1]:0)},0);
+  $('stLeader').textContent=st[0].p?st[0].n:'—';$('stLeft').textContent=left;$('stGoals').textContent=goals;
+  const n=st.map(t=>t.id),out=st.slice(4).map(t=>t.n);
+  const outTxt=out.length?(out.length===1?out[0]:out.slice(0,-1).join(', ')+' e '+out.at(-1)):'';
+  $('koSub').textContent=left
+    ?`Chaveamento provisório: muda conforme a tabela. Faltam ${left} jogo${left>1?'s':''} para fechar os classificados${outTxt?' · hoje fora: '+outTxt:''}.`
+    :`Classificados definidos${outTxt?' · eliminado'+(out.length>1?'s':'')+': '+outTxt:''}. Que vença o melhor!`;
+  const w1=setMatch('s1',n[0],n[3],'1º','4º'),w2=setMatch('s2',n[1],n[2],'2º','3º'),wf=setMatch('f',w1,w2);
+  $('champ').textContent=wf?nm(wf):'?';
+  $('champLine').style.display=wf?'block':'none';$('champLine').textContent=wf?`🏆 ${nm(wf)} é o campeão!`:'';
+  document.title=S.name||'Campeonato';
+}
+function full(){$('cupName').value=S.name;drawTeams();drawGames();drawKO();render()}
+
+document.addEventListener('input',e=>{const el=e.target;
+  if(el.dataset.k){snap();const v=el.value.replace(/\D/g,'').slice(0,2),val=v===''?'':String(+v);
+    if(el.dataset.k.startsWith('ko.'))S.ko[el.dataset.k.slice(3)][el.dataset.f]=val;
+    else{const r=S.sc[el.dataset.k]||(S.sc[el.dataset.k]={});r[el.dataset.f]=val}
+    save();render()}
+  else if(el.dataset.team){const t=S.teams.find(t=>t.id===el.dataset.team);t.n=el.value.trim()||'Sem nome';
+    document.querySelectorAll(`[data-n="${t.id}"]`).forEach(s=>s.textContent=t.n);save();render()}
+  else if(el.id==='cupName'){S.name=el.value;save();document.title=S.name||'Campeonato'}
+});
+document.addEventListener('focusin',e=>{if(e.target.dataset.team||e.target.id==='cupName')snap()});
+$('teams').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b||S.teams.length<=4)return;
+  snap();S.teams=S.teams.filter(t=>t.id!==b.dataset.del);save();full()});
+$('addTeam').addEventListener('click',()=>{if(S.teams.length>=10)return;snap();S.seq=(S.seq||S.teams.length)+1;
+  S.teams.push({id:'t'+S.seq,n:'Time '+(S.teams.length+1)});save();full();
+  const ins=$('teams').querySelectorAll('input');ins[ins.length-1].select()});
+$('undo').addEventListener('click',()=>{if(!hist.length)return;S=JSON.parse(hist.pop());save();full()});
+function twoStep(btn,label,run){let t=null;btn.addEventListener('click',()=>{
+  if(!t){btn.dataset.l=btn.textContent;btn.textContent='Toque de novo para confirmar';btn.classList.add('warn');
+    t=setTimeout(()=>{t=null;btn.textContent=btn.dataset.l;btn.classList.remove('warn')},4000);return}
+  clearTimeout(t);t=null;btn.textContent=btn.dataset.l;btn.classList.remove('warn');snap();run();save();full()})}
+twoStep($('clear'),'',()=>{S.sc={};S.ko=emptyKO()});
+twoStep($('fresh'),'',()=>{S=blank()});
+full();
+}
+</script>
+</body>
+</html>
