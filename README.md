@@ -8,9 +8,9 @@ O primeiro modelo é a **Copa DM**: um painel interativo para campeonatos entre 
 ## O que ele faz
 
 - **Nome editável:** toque no título para renomear a copa.
-- **Times configuráveis:** de 4 a 10 times. Os jogos se geram sozinhos, divididos em rodadas, e cada time enfrenta todos os outros uma vez.
-- **Classificação ao vivo:** vitória vale 3 pontos e empate vale 1. Desempate por vitórias, saldo de gols, gols pró e confronto direto.
-- **Chaveamento:** semifinais espelhadas (1º contra 4º de um lado, 2º contra 3º do outro) e a Grande Final no centro. Se der empate, aparecem campos para os pênaltis.
+- **Formato ajustável:** de 4 a 32 times, número de grupos, classificados por grupo e jogos só de ida ou de ida e volta. Os jogos se geram sozinhos em rodadas.
+- **Fase de grupos:** tabela de cada grupo ao vivo (vitória 3, empate 1; desempate por vitórias, saldo, gols pró e confronto direto).
+- **Chaveamento completo:** resumo dos grupos e mata-mata espelhado (16 avos, oitavas, quartas, semis) até a Grande Final no centro. Se os classificados não fecham a chave, os melhores avançam direto. Empate no mata-mata vai para os pênaltis.
 - **Desfazer, apagar placares e começar um campeonato novo.**
 - Os dados ficam salvos no navegador (localStorage) do aparelho onde foram digitados.
 
