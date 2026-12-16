@@ -3,7 +3,7 @@
 Programa para realização de torneios.
 
 
-O primeiro modelo é a **Copa DM**: um painel interativo para campeonatos entre amigos: pontos corridos, semifinais e final, num único arquivo HTML.
+Painel interativo para campeonatos entre amigos: pontos corridos, semifinais e final, num único arquivo HTML.
 
 ## O que ele faz
 

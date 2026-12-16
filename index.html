@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Copa DM</title>
+<title>TorneiAq</title>
 <meta name="claude:search" content="Modelo de campeonato entre amigos com configuração em passos no estilo de menu de videogame de futebol: formato, participantes com o time que cada um controla, seleção de times por liga ou região com sorteio entre os participantes, grupos e fase inicial do mata-mata. A classificação mostra o jogador em destaque e o time embaixo, e o chaveamento vai até a grande final.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -39,6 +39,68 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 </style>
 </head>
 <body>
+
+<style>
+.home{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 30%,#13221a,#0b1016 70%);color:var(--fi);overflow-y:auto;display:flex;flex-direction:column}
+.home.off{display:none}
+.home .art{position:fixed;inset:0;width:100%;height:100%}
+.hin{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;max-width:520px;width:100%;margin:0 auto;padding:clamp(28px,8vh,72px) 22px 28px;gap:24px}
+.brand{text-align:center}
+.brand svg{display:block;margin:0 auto 10px;filter:drop-shadow(0 0 18px rgba(166,244,60,.45))}
+.brand h1{font:700 clamp(58px,17vw,96px)/.9 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0}
+.brand h1 span{color:var(--lime)}
+.brand p{margin:10px 0 0;font:600 17px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:2px;color:#c9d6e2}
+.hm{display:grid;gap:10px}
+.hm button{min-height:62px;border:0;border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);font:700 24px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.8px;background:rgba(29,40,51,.92);color:var(--fi);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:8px 20px}
+.hm button small{font:500 13px Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--fm);margin-top:3px;overflow-wrap:anywhere}
+.hm .main{background:var(--lime);color:#0b1016;min-height:72px;font-size:30px}
+.hm button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hnote{text-align:center;font-size:12px;color:#8fa1b3;margin:0}
+</style>
+<div class="home" id="home" role="dialog" aria-modal="true" aria-labelledby="homeT">
+  <svg class="art" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="lg1" cx="0" cy="0" r="1"><stop offset="0" stop-color="#eaffc4" stop-opacity=".55"/><stop offset=".25" stop-color="#a6f43c" stop-opacity=".18"/><stop offset="1" stop-color="#a6f43c" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05080c"/><stop offset=".32" stop-color="#0b1016"/><stop offset=".6" stop-color="#0d1a10"/><stop offset="1" stop-color="#0a120c"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0b1016" stop-opacity="0"/><stop offset="1" stop-color="#0b1016" stop-opacity=".92"/></linearGradient>
+</defs>
+<rect width="400" height="760" fill="url(#sky)"/>
+<g fill="#1a2430"><rect x="0" y="140" width="18" height="60"/><rect x="20" y="152" width="18" height="48"/><rect x="40" y="130" width="18" height="70"/><rect x="60" y="160" width="18" height="40"/><rect x="300" y="156" width="18" height="44"/><rect x="320" y="134" width="18" height="66"/><rect x="340" y="148" width="18" height="52"/><rect x="360" y="126" width="18" height="74"/><rect x="380" y="142" width="18" height="58"/></g>
+<rect x="0" y="198" width="400" height="52" fill="#121a22"/>
+<g fill="#a6f43c" opacity=".5"><circle cx="8" cy="214" r="1.6"/><circle cx="21" cy="223" r="1.6"/><circle cx="34" cy="232" r="1.6"/><circle cx="47" cy="214" r="1.6"/><circle cx="60" cy="223" r="1.6"/><circle cx="73" cy="232" r="1.6"/><circle cx="86" cy="214" r="1.6"/><circle cx="99" cy="223" r="1.6"/><circle cx="112" cy="232" r="1.6"/><circle cx="125" cy="214" r="1.6"/><circle cx="138" cy="223" r="1.6"/><circle cx="151" cy="232" r="1.6"/><circle cx="164" cy="214" r="1.6"/><circle cx="177" cy="223" r="1.6"/><circle cx="190" cy="232" r="1.6"/><circle cx="203" cy="214" r="1.6"/><circle cx="216" cy="223" r="1.6"/><circle cx="229" cy="232" r="1.6"/><circle cx="242" cy="214" r="1.6"/><circle cx="255" cy="223" r="1.6"/><circle cx="268" cy="232" r="1.6"/><circle cx="281" cy="214" r="1.6"/><circle cx="294" cy="223" r="1.6"/><circle cx="307" cy="232" r="1.6"/><circle cx="320" cy="214" r="1.6"/><circle cx="333" cy="223" r="1.6"/><circle cx="346" cy="232" r="1.6"/><circle cx="359" cy="214" r="1.6"/><circle cx="372" cy="223" r="1.6"/><circle cx="385" cy="232" r="1.6"/><circle cx="398" cy="214" r="1.6"/></g>
+<circle cx="38" cy="70" r="300" fill="url(#lg1)"/>
+<circle cx="362" cy="70" r="300" fill="url(#lg1)"/>
+<g fill="#f4ffe0"><rect x="22" y="58" width="32" height="10" rx="2"/><rect x="346" y="58" width="32" height="10" rx="2"/></g>
+<g stroke="#1a2430" stroke-width="3"><line x1="38" y1="68" x2="38" y2="200"/><line x1="362" y1="68" x2="362" y2="200"/></g>
+<polygon points="92.0,250 308.0,250 590.0,820 -190.0,820" fill="#0f2014"/>
+<polygon points="92.0,250.0 308.0,250.0 318.0,270.2 82.0,270.2" fill="#a6f43c" opacity=".045"/><polygon points="64.7,305.3 335.3,305.3 357.2,349.5 42.8,349.5" fill="#a6f43c" opacity=".045"/><polygon points="17.3,401.0 382.7,401.0 411.2,458.6 -11.2,458.6" fill="#a6f43c" opacity=".045"/><polygon points="-42.5,521.8 442.5,521.8 476.1,589.8 -76.1,589.8" fill="#a6f43c" opacity=".045"/><polygon points="-112.0,662.4 512.0,662.4 550.0,739.2 -150.0,739.2" fill="#a6f43c" opacity=".045"/>
+<g stroke="#a6f43c" stroke-width="2" opacity=".55" fill="none"><polygon points="92.0,250 308.0,250 590.0,820 -190.0,820" fill="none"/>
+<line x1="11.8" y1="412.0" x2="388.2" y2="412.0"/>
+<ellipse cx="200" cy="412.0" rx="60.2" ry="20.7"/>
+<circle cx="200" cy="412.0" r="2.5" fill="#a6f43c"/><polyline points="152.5,250 148.7,267.4 251.3,267.4 247.5,250" fill="none"/>
+<polyline points="178.4,250 178.0,254.4 222.0,254.4 221.6,250" fill="none"/>
+<path d="M181.3 267.4 Q200 279.4 218.7 267.4" fill="none"/>
+<rect x="187.0" y="241" width="25.9" height="9" fill="none"/></g>
+<polygon points="0,0 120,0 20,760 0,760" fill="#a6f43c" opacity=".05"/>
+<polygon points="300,0 340,0 160,760 120,760" fill="#ffffff" opacity=".025"/>
+<rect width="400" height="760" fill="url(#fade)"/>
+</svg>
+  <div class="hin">
+    <div class="brand">
+      <svg width="74" height="86" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1L23 4V13C23 20 18 25 12 27C6 25 1 20 1 13V4Z" fill="#a6f43c"/><text x="12" y="16.2" text-anchor="middle" font-family="Barlow Condensed,Inter,sans-serif" font-weight="700" font-size="9" fill="#0b1016">TQ</text></svg>
+      <h1 id="homeT">Tornei<span>Aq</span></h1>
+      <p>Monte o campeonato da galera</p>
+    </div>
+    <div>
+      <div class="hm">
+        <button type="button" class="main" id="hNew">Montar campeonato</button>
+        <button type="button" id="hCont">Continuar<small id="hContS"></small></button>
+        <button type="button" id="hLib">Meus campeonatos<small id="hLibS"></small></button>
+      </div>
+      <p class="hnote" style="margin-top:14px">Grupos, mata-mata, sorteio de times e histórico · tudo salvo neste aparelho</p>
+    </div>
+  </div>
+</div>
 
 <style>
 .cfgw{position:fixed;inset:0;z-index:50;background:var(--f0);color:var(--fi);overflow-y:auto;color-scheme:dark;background-image:linear-gradient(115deg,rgba(166,244,60,.06) 0 22%,transparent 22% 100%),linear-gradient(115deg,transparent 0 70%,rgba(255,255,255,.03) 70% 78%,transparent 78%)}
@@ -150,7 +212,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     <section class="pane" data-p="0">
       <h2>Modo de jogo</h2>
       <p class="lead">Dê um nome à competição e escolha como o campeão será decidido.</p>
-      <div class="box"><label class="fld" for="cName">Nome do campeonato</label><input class="tin" id="cName" maxlength="40"></div>
+      <div class="box"><label class="fld" for="cName">Nome do campeonato</label><input class="tin" id="cName" maxlength="40" placeholder="Ex.: Copa dos Amigos"></div>
       <h3>Formato</h3>
       <div class="modes" id="segMode">
         <button type="button" data-mode="gk"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><rect x="1" y="2" width="10" height="10"/><rect x="1" y="16" width="10" height="10"/><path d="M11 7h6v14h-6M17 14h6M23 14h4v-6h4M27 14v6h4"/></g></svg><b>Grupos + mata-mata</b><small>Fase de grupos e depois eliminatórias até a final</small></button>
@@ -292,6 +354,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .hub nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 .hub nav a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;font:700 16px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--fm);text-decoration:none;background:var(--f1);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .hub nav a:hover,.hub nav a:focus-visible{background:var(--lime);color:#0b1016;outline:none}
+.hub .hb{background:var(--lime);color:#0b1016;border:0;width:44px;padding:0;font-size:18px}
 .hub .open{flex:none;background:var(--f2);color:var(--fi);border:1px solid var(--fl);border-radius:4px;font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .hero{background:var(--f0);color:var(--fi);padding:28px 0 26px;position:relative;overflow:hidden;background-image:linear-gradient(115deg,rgba(166,244,60,.10) 0 30%,transparent 30%),linear-gradient(115deg,transparent 0 62%,rgba(255,255,255,.035) 62% 70%,transparent 70%)}
 .hero .kick{font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--lime);margin:0 0 6px}
@@ -304,6 +367,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .stats span{font-size:13px;color:var(--fm)}
 </style>
 <div class="hub"><div class="wrap">
+  <button class="open hb" id="goHome" type="button" aria-label="Início">TQ</button>
   <nav aria-label="Seções">
     <a href="#groups">Jogos</a>
     <a href="#tabela" id="navTab">Classificação</a>
@@ -315,7 +379,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <header class="hero">
   <div class="wrap">
     <p class="kick">Central do campeonato</p>
-    <h1 id="hName">Copa DM</h1>
+    <h1 id="hName">Novo campeonato</h1>
     <p class="champLine" id="champLine"></p>
     <div class="stats">
       <div><b class="big" id="stFmt">—</b><span id="stFmtL"></span></div>
@@ -645,14 +709,9 @@ function badge(name,s=20){
   return `<span class="bd gen" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.55)}px" aria-hidden="true">${esc((String(name||'?').trim()[0]||'?').toUpperCase())}</span>`;
 }
 
-function demo(){
-  const s={name:'Copa DM',seq:5,teams:['Danilo','Ronald','Hian','Jônatas','Lucas'].map((p,i)=>({id:'t'+(i+1),p,n:''})),pool:[],grp:{},cfg:{mode:'gk',g:1,legs:1,q:4},sc:{},ko:{}};
-  [['t2',2,'t3',0],['t2',2,'t5',1],['t1',3,'t4',1],['t3',2,'t5',1]].forEach(([x,a,y,b])=>s.sc[pk(x,y)]={[x]:String(a),[y]:String(b)});
-  return s;
-}
-function blank(){return {name:'Meu campeonato',seq:8,teams:[1,2,3,4,5,6,7,8].map(i=>({id:'t'+i,p:'Jogador '+i,n:''})),pool:[],grp:{},cfg:{mode:'gk',g:2,legs:1,q:4},sc:{},ko:{}}}
+function blank(){return {name:'',seq:8,teams:[1,2,3,4,5,6,7,8].map(i=>({id:'t'+i,p:'',n:''})),pool:[],grp:{},cfg:{mode:'gk',g:2,legs:1,q:4},sc:{},ko:{},created:Date.now()}}
 const pow2=q=>{let p=2;while(p<q)p*=2;return p};
-let S=demo(),hist=[],firstRun=true,LIB=null;
+let S=blank(),hist=[],firstRun=true,LIB=null;
 try{
   const v=JSON.parse(localStorage.getItem(KEY));
   if(v&&v.cfg){S=v;firstRun=false}
@@ -662,13 +721,13 @@ try{
 function normS(x){x.pool=x.pool||[];x.grp=x.grp||{};x.sc=x.sc||{};x.ko=x.ko||{};x.created=x.created||Date.now();
   x.teams.forEach(t=>{if(t.p==null){const e=BYNAME.get(norm(t.n));if(e||/^Time \d+$/.test(t.n)){t.p='';if(!e)t.n=''}else{t.p=t.n;t.n=''}}});return x}
 try{const l=JSON.parse(localStorage.getItem('copa-lib'));if(l&&l.list&&l.list.length){LIB=l;firstRun=false}}catch(e){}
-if(!LIB){normS(S);LIB={cur:'c1',seq:1,list:[{id:'c1',state:S}]}}
+if(!LIB){normS(S);LIB=firstRun?{cur:null,seq:0,list:[]}:{cur:'c1',seq:1,list:[{id:'c1',state:S}]}}
 else{const e=LIB.list.find(x=>x.id===LIB.cur)||LIB.list[0];LIB.cur=e.id;S=e.state}
 LIB.list.forEach(e=>normS(e.state));
 const save=()=>{const e=LIB.list.find(x=>x.id===LIB.cur);if(e){e.state=S;S.updated=Date.now()}try{localStorage.setItem('copa-lib',JSON.stringify(LIB))}catch(err){}};
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()};
 const T=id=>S.teams.find(t=>t.id===id)||{p:'',n:''};
-const nm=id=>{const t=T(id);return t.p||t.n||'Vaga'};
+const nm=id=>{const t=T(id);return t.p||t.n||('Jogador '+(S.teams.findIndex(x=>x.id===id)+1))};
 const tm=id=>{const t=T(id);return t.p&&t.n?t.n:''};
 const bdg=(id,s)=>{const t=T(id);return badge(t.n||t.p,s)};
 const NB=(id,tag='b')=>`<span class="nb"><${tag}>${esc(nm(id))}</${tag}>${tm(id)?`<small>${esc(tm(id))}</small>`:''}</span>`;
@@ -773,7 +832,7 @@ function render(){
     const h=$(`rd${gi}-${ri}`),half=rs.length/2;if(h)h.innerHTML=`Rodada ${ri+1}${S.cfg.legs==2?(ri<half?' · ida':' · volta'):''}${ok?' · <b>concluída</b>':''}`}));
   let kleft=0;B.flat().forEach(m=>{if(m.bye)return;const v=S.ko[m.id]||{},a=num(v.a),b=num(v.b);if(a!==null&&b!==null)goals+=a+b;if(!m.w)kleft++});
   const n=S.teams.length,Q=st.seeds.length;
-  $('hName').textContent=S.name||'Campeonato';document.title=S.name||'Campeonato';
+  $('hName').textContent=S.name||'Novo campeonato';document.title=S.name?S.name+' · TorneiAq':'TorneiAq';
   $('stFmt').textContent=md==='league'?'Pontos corridos':md==='ko'?'Mata-mata':(S.cfg.g>1?`${S.cfg.g} grupos`:'Grupo único');
   $('stFmtL').textContent=md==='league'?`${n} participantes`:md==='ko'?`${n} participantes · começa na ${PH[pow2(n)]}`:`${n} participantes · ${Q} vão para ${PH[pow2(Q)]}`;
   $('stLeft').textContent=md==='ko'?kleft:left;$('stLeftL').textContent=md==='gk'?'jogos até o mata-mata':'jogos restantes';
@@ -915,7 +974,8 @@ function libTab(i){LT=i;document.querySelectorAll('#ltabs button').forEach(b=>+b
 document.querySelectorAll('#ltabs button').forEach(b=>b.addEventListener('click',()=>libTab(+b.dataset.lt)));
 function openLib(){drawLib();libTab(LT);$('libw').classList.remove('off');document.body.style.overflow='hidden'}
 function closeLib(){$('libw').classList.add('off');document.body.style.overflow=''}
-function addChamp(x){LIB.seq=(LIB.seq||LIB.list.length)+1;const id='c'+LIB.seq;LIB.list.push({id,state:x});LIB.cur=id;S=x;hist=[];save();closeLib();full();STEP=0;openCfg()}
+const untouched=x=>!x.name&&!Object.keys(x.sc||{}).length&&x.teams.every(t=>!t.p&&!t.n);
+function addChamp(x){LIB.list=LIB.list.filter(e=>!untouched(e.state));LIB.seq=(LIB.seq||LIB.list.length)+1;const id='c'+LIB.seq;LIB.list.push({id,state:x});LIB.cur=id;S=x;hist=[];save();closeLib();full();STEP=0;openCfg()}
 function sameFrom(src){let q=0;return normS({name:nextName(src.name),seq:src.teams.length,teams:src.teams.map(t=>({id:'t'+(++q),p:t.p||t.n,n:''})),pool:[],grp:{},cfg:{...src.cfg},sc:{},ko:{},created:Date.now()})}
 $('openLib').addEventListener('click',openLib);
 $('xLib').addEventListener('click',closeLib);
@@ -995,8 +1055,22 @@ twoStep($('clear'),()=>{S.sc={};S.ko={}});
 twoStep($('fresh'),()=>{S=blank()});
 $('cName').addEventListener('input',()=>{});
 $('clubs').innerHTML=[...CLUBS,...NATS].map(e=>`<option value="${esc(e.n)}">`).join('');
+function fitArt(){const a=document.querySelector('#home .art');if(a)a.setAttribute('preserveAspectRatio',innerWidth/innerHeight>0.8?'xMidYMid meet':'xMidYMid slice')}
+addEventListener('resize',fitArt);
+function showHome(){fitArt();
+  const has=LIB.list.length,cur=LIB.list.find(e=>e.id===LIB.cur);
+  $('hCont').style.display=cur?'':'none';
+  if(cur){const r=withS(cur.state,summary);$('hContS').textContent=`${cur.state.name||'Novo campeonato'} · ${r.champ?'campeão definido':r.played+' jogo'+(r.played===1?'':'s')+' disputado'+(r.played===1?'':'s')}`}
+  $('hLib').style.display=has?'':'none';$('hLibS').textContent=has?`${has} salvo${has>1?'s':''} · histórico e ranking`:'';
+  $('home').classList.remove('off');document.body.style.overflow='hidden';$('hNew').focus();
+}
+function hideHome(){$('home').classList.add('off');document.body.style.overflow=''}
+$('hNew').addEventListener('click',()=>{hideHome();const b=blank();addChamp(b)});
+$('hCont').addEventListener('click',()=>{hideHome();window.scrollTo(0,0)});
+$('hLib').addEventListener('click',()=>{hideHome();openLib()});
+$('goHome').addEventListener('click',showHome);
 full();
-if(firstRun)openCfg();
+showHome();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$|netlify\.app$|pages\.dev$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
