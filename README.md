@@ -7,7 +7,10 @@ O primeiro modelo é a **Copa DM**: um painel interativo para campeonatos entre 
 
 ## O que ele faz
 
-- **Tela inicial de configuração:** nome, formato (grupos + mata-mata, pontos corridos ou só mata-mata), número de times (4 a 64), grupos, rodadas (só ida ou ida e volta) e a fase em que o mata-mata começa (final, semi, quartas, oitavas, 16 avos).
+- **Configuração em passos (estilo FIFA 15):** Modo, Participantes, Times e Regras.
+- **Participantes:** cada vaga tem o nome do jogador e o time que ele controla. Na classificação o jogador aparece em destaque e o time embaixo.
+- **Sorteio de times:** selecione um conjunto de times no banco (por exemplo 8) e sorteie entre os participantes, ou distribua na ordem.
+- **Opções de formato:** nome, formato (grupos + mata-mata, pontos corridos ou só mata-mata), número de times (4 a 64), grupos, rodadas (só ida ou ida e volta) e a fase em que o mata-mata começa (final, semi, quartas, oitavas, 16 avos).
 - **Banco de times no estilo FIFA:** 118 clubes filtrados por liga (Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Liga Portugal, Eredivisie, Brasileirão, outras da Europa, resto do mundo) e as 62 seleções das Copas de 2014, 2018, 2022 e 2026, filtradas por confederação e por Copa. Dá para sortear times ou usar uma lista inteira (por exemplo, as 32 da Copa 2022).
 - **Escudos:** clubes com escudo nas cores do time e sigla; seleções com a bandeira.
 - **Fase de grupos:** tabela ao vivo de cada grupo (vitória 3, empate 1; desempate por vitórias, saldo, gols pró e confronto direto). Se a vaga não fecha por grupo, entram os melhores colocados seguintes.
