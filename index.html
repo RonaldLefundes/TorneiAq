@@ -347,6 +347,53 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     </section>
   </div>
 </div>
+<style>
+/* animações */
+html{scroll-behavior:smooth}
+@keyframes inUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes inR{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:none}}
+@keyframes wipeIn{from{clip-path:polygon(0 0,0 0,-20% 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+@keyframes zoomOut{to{opacity:0;transform:scale(1.08)}}
+@keyframes fadeOut{to{opacity:0;transform:translateY(12px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(166,244,60,.8)}100%{box-shadow:0 0 0 14px rgba(166,244,60,0)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.home:not(.off) .brand>*{animation:inUp .6s cubic-bezier(.2,.8,.2,1) both}
+.home:not(.off) .brand h1{animation-delay:.08s}.home:not(.off) .brand p{animation-delay:.16s}
+.home:not(.off) .hm button{animation:inL .5s cubic-bezier(.2,.8,.2,1) both}
+.home:not(.off) .hm button:nth-child(1){animation-delay:.22s}.home:not(.off) .hm button:nth-child(2){animation-delay:.3s}.home:not(.off) .hm button:nth-child(3){animation-delay:.38s}
+.home:not(.off) .hm .main{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:200% 100%;animation:inL .5s .22s cubic-bezier(.2,.8,.2,1) both,shine 2.8s 1s ease-in-out infinite}
+.home.leave{animation:zoomOut .38s ease-in forwards;pointer-events:none}
+.cfgw:not(.off){animation:wipeIn .42s cubic-bezier(.3,.8,.2,1) both}
+.cfgw.leave{animation:fadeOut .26s ease-in forwards;pointer-events:none}
+.pane.on.fwd{animation:inR .32s cubic-bezier(.2,.8,.2,1) both}
+.pane.on.back{animation:inL .32s cubic-bezier(.2,.8,.2,1) both}
+.enter .hero h1,.enter .hero .kick{animation:inL .5s cubic-bezier(.2,.8,.2,1) both}
+.enter .stats div{animation:inUp .45s cubic-bezier(.2,.8,.2,1) both}
+.enter .stats div:nth-child(2){animation-delay:.07s}.enter .stats div:nth-child(3){animation-delay:.14s}
+.enter .grp,.enter .ko{animation:inUp .55s .12s cubic-bezier(.2,.8,.2,1) both}
+button{transition:transform .12s ease,filter .12s ease,background-color .15s}
+button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
+.tile.pop{animation:pop .3s ease}
+.score.flash,.m.flash{animation:flash .7s ease-out}
+.champ{animation:pulse 2.4s ease-in-out infinite}
+.fx{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(5,8,12,.86);padding:16px}
+.fx.off{display:none}
+.fxb{width:min(460px,100%);background:var(--f1);border-top:3px solid var(--lime);padding:18px;animation:inUp .3s ease both;max-height:90vh;overflow-y:auto}
+.fxb h3{font:700 28px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;margin:0 0 10px;color:var(--fi)}
+.fxb h3 span{color:var(--lime)}
+.fxr{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.2fr);gap:10px;align-items:center;padding:8px 10px;background:var(--f2);margin-bottom:4px;color:var(--fi)}
+.fxr b{font:700 19px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;overflow-wrap:break-word}
+.fxr span{font:600 15px Inter,sans-serif;color:var(--fm);overflow-wrap:break-word}
+.fxr.lock{animation:pop .3s ease;box-shadow:inset 3px 0 0 var(--lime)}
+.fxr.lock span{color:var(--lime)}
+.fxb .cta{width:100%;margin-top:12px}
+#confetti{position:fixed;inset:0;z-index:95;pointer-events:none}
+</style>
+<div class="fx off" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxT"><div class="fxb"><h3 id="fxT">Sorteio <span>dos times</span></h3><div id="fxList"></div><button type="button" class="cta" id="fxOk" disabled>Sorteando…</button></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <style>
 .hub{position:sticky;top:0;z-index:10;background:rgba(11,16,22,.96);border-bottom:2px solid var(--lime);backdrop-filter:blur(6px)}
@@ -354,7 +401,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .hub nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 .hub nav a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;font:700 16px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--fm);text-decoration:none;background:var(--f1);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .hub nav a:hover,.hub nav a:focus-visible{background:var(--lime);color:#0b1016;outline:none}
-.hub .hb{background:var(--lime);color:#0b1016;border:0;width:44px;padding:0;font-size:18px}
+.hub .open.hb{background:var(--lime);color:#0b1016;border:0;width:44px;padding:0;font-size:18px}
 .hub .open{flex:none;background:var(--f2);color:var(--fi);border:1px solid var(--fl);border-radius:4px;font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .hero{background:var(--f0);color:var(--fi);padding:28px 0 26px;position:relative;overflow:hidden;background-image:linear-gradient(115deg,rgba(166,244,60,.10) 0 30%,transparent 30%),linear-gradient(115deg,transparent 0 62%,rgba(255,255,255,.035) 62% 70%,transparent 70%)}
 .hero .kick{font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--lime);margin:0 0 6px}
@@ -788,6 +835,11 @@ function bracket(seeds){
   return R;
 }
 
+let lastChamp;
+function confetti(){if(RM())return;const c=$('confetti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,col=['#a6f43c','#ffffff','#ffd21f','#5fd3ff'];
+  const P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:col[Math.floor(Math.random()*4)],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let f=0;(function step(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+    if(++f<150)requestAnimationFrame(step);else x.clearRect(0,0,W,H)})()}
 /* página do campeonato */
 const inp=(k,f,val,lab)=>`<input type="number" min="0" inputmode="numeric" data-k="${k}" data-f="${f}" value="${esc(val??'')}" aria-label="${esc(lab)}">`;
 function drawGroups(st){
@@ -853,6 +905,7 @@ function render(){
     $(m.id).classList.toggle('locked',!(m.A&&m.B))}));
   let champ=null;
   if(md==='league'){if(!left&&st.tabs[0])champ=st.tabs[0][0].id}else if(B.length){champ=B.at(-1)[0].w;$('champ').innerHTML=champ?bdg(champ,28)+`<span>${esc(nm(champ))}${tm(champ)?`<small>${esc(tm(champ))}</small>`:''}</span>`:'?'}
+  if(champ&&champ!==lastChamp&&lastChamp!==undefined)confetti();lastChamp=champ;
   $('champLine').style.display=champ?'block':'none';$('champLine').textContent=champ?`🏆 ${full_(champ)} é o campeão!`:'';
 }
 function drawMain(){const st=state();drawGroups(st);drawBracket(bracket(st.seeds));render()}
@@ -925,9 +978,12 @@ function drawCfg(){
   const B=bracket(st.seeds),kg=B.flat().filter(m=>!m.bye).length,gg=md==='ko'?0:st.rs.reduce((s,r)=>s+r.flat().length,0),n=S.teams.length,wt=S.teams.filter(t=>t.n).length;
   $('sum').innerHTML=`<b>${n} participantes</b> · ${wt} com time · ${gg+kg} jogos${md==='gk'?` (${gg} nos grupos + ${kg} no mata-mata)`:''}`;
 }
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function leave(el,cls,ms,cb){if(RM()){el.classList.add('off');cb&&cb();return}el.classList.add(cls);setTimeout(()=>{el.classList.remove(cls);el.classList.add('off');cb&&cb()},ms)}
+function enterMain(){const b=document.body;b.classList.remove('enter');void b.offsetWidth;b.classList.add('enter');setTimeout(()=>b.classList.remove('enter'),900)}
 function openCfg(){drawCfg();$('cfgw').classList.remove('off');$('cfgw').scrollTop=0;document.body.style.overflow='hidden'}
-function closeCfg(){$('cfgw').classList.add('off');document.body.style.overflow='';firstRun=false;save();window.scrollTo(0,0)}
-function go(s){STEP=Math.max(0,Math.min(3,s));drawCfg();$('cfgw').scrollTop=0}
+function closeCfg(){firstRun=false;save();leave($('cfgw'),'leave',250,()=>{document.body.style.overflow='';window.scrollTo({top:0,behavior:'instant'});enterMain()})}
+function go(s){const n=Math.max(0,Math.min(3,s)),dir=n>=STEP?'fwd':'back';STEP=n;drawCfg();document.querySelectorAll('.pane').forEach(p=>p.classList.remove('fwd','back'));const p=document.querySelector(`.pane[data-p="${STEP}"]`);void p.offsetWidth;p.classList.add(dir);$('cfgw').scrollTop=0}
 function full(){fixCfg();drawMain();if(!$('cfgw').classList.contains('off'))drawCfg()}
 function change(fn,keepKo){snap();fn();if(!keepKo)S.ko={};save();full()}
 function addP(){if(S.teams.length>=64)return;S.seq=(S.seq||S.teams.length)+1;S.teams.push({id:'t'+S.seq,p:'',n:''})}
@@ -973,16 +1029,16 @@ let LT=0;
 function libTab(i){LT=i;document.querySelectorAll('#ltabs button').forEach(b=>+b.dataset.lt===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));document.querySelectorAll('#libw [data-lp]').forEach(p=>p.classList.toggle('on',+p.dataset.lp===i));$('libw').scrollTop=0}
 document.querySelectorAll('#ltabs button').forEach(b=>b.addEventListener('click',()=>libTab(+b.dataset.lt)));
 function openLib(){drawLib();libTab(LT);$('libw').classList.remove('off');document.body.style.overflow='hidden'}
-function closeLib(){$('libw').classList.add('off');document.body.style.overflow=''}
+function closeLib(){if($('libw').classList.contains('off'))return;leave($('libw'),'leave',250,()=>{document.body.style.overflow=''})}
 const untouched=x=>!x.name&&!Object.keys(x.sc||{}).length&&x.teams.every(t=>!t.p&&!t.n);
-function addChamp(x){LIB.list=LIB.list.filter(e=>!untouched(e.state));LIB.seq=(LIB.seq||LIB.list.length)+1;const id='c'+LIB.seq;LIB.list.push({id,state:x});LIB.cur=id;S=x;hist=[];save();closeLib();full();STEP=0;openCfg()}
+function addChamp(x){LIB.list=LIB.list.filter(e=>!untouched(e.state));LIB.seq=(LIB.seq||LIB.list.length)+1;const id='c'+LIB.seq;LIB.list.push({id,state:x});LIB.cur=id;S=x;hist=[];lastChamp=undefined;save();closeLib();full();STEP=0;openCfg()}
 function sameFrom(src){let q=0;return normS({name:nextName(src.name),seq:src.teams.length,teams:src.teams.map(t=>({id:'t'+(++q),p:t.p||t.n,n:''})),pool:[],grp:{},cfg:{...src.cfg},sc:{},ko:{},created:Date.now()})}
 $('openLib').addEventListener('click',openLib);
 $('xLib').addEventListener('click',closeLib);
 $('newSame').addEventListener('click',()=>addChamp(sameFrom(S)));
 $('newBlank').addEventListener('click',()=>{const b=blank();b.created=Date.now();addChamp(b)});
 $('lcards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.open){LIB.cur=b.dataset.open;S=LIB.list.find(x=>x.id===LIB.cur).state;hist=[];save();closeLib();full();window.scrollTo(0,0)}
+  if(b.dataset.open){LIB.cur=b.dataset.open;S=LIB.list.find(x=>x.id===LIB.cur).state;hist=[];lastChamp=undefined;save();closeLib();full();window.scrollTo({top:0,behavior:'instant'});enterMain()}
   else if(b.dataset.same){addChamp(sameFrom(LIB.list.find(x=>x.id===b.dataset.same).state))}
   else if(b.dataset.delc){if(b.dataset.arm){LIB.list=LIB.list.filter(x=>x.id!==b.dataset.delc);save();drawLib()}else{b.dataset.arm=1;b.textContent='Toque de novo para excluir';b.classList.add('warn');setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Excluir';b.classList.remove('warn')}},4000)}}
 });
@@ -998,7 +1054,8 @@ document.addEventListener('input',e=>{const el=e.target;
   if(el.dataset.k){snap();const v=el.value.replace(/\D/g,'').slice(0,2),val=v===''?'':String(+v);
     if(el.dataset.k.startsWith('ko.')){const id=el.dataset.k.slice(3);(S.ko[id]||(S.ko[id]={}))[el.dataset.f]=val}
     else (S.sc[el.dataset.k]||(S.sc[el.dataset.k]={}))[el.dataset.f]=val;
-    save();render()}
+    save();render();
+    const box=el.closest('.score')||el.closest('.m');if(box){const done=el.closest('.game')?el.closest('.game').classList.contains('done'):[...box.querySelectorAll('.row>input')].every(i=>i.value!=='');if(done){box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash')}}}
   else if(el.dataset.team||el.dataset.pp){const id=el.dataset.team||el.dataset.pp,t=T(id);
     if(el.dataset.team)t.n=el.value.trim();else t.p=el.value.trim();
     const b=document.querySelector(`[data-b="${id}"]`);if(b)b.innerHTML=badge(t.n||t.p,28);el.closest('.prow').classList.toggle('has',!!t.n);
@@ -1031,7 +1088,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('libw').classLis
   if(e.key==='Escape')closeCfg();
   if(STEP===2&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowLeft'){DBV.i--;drawDB()}if(e.key==='ArrowRight'){DBV.i++;drawDB()}}});
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-club]');if(!b)return;const c=b.dataset.club,k=norm(c);snap();
-  if(S.pool.some(x=>norm(x)===k))S.pool=S.pool.filter(x=>norm(x)!==k);else S.pool.push(c);save();drawTiles()});
+  if(S.pool.some(x=>norm(x)===k))S.pool=S.pool.filter(x=>norm(x)!==k);else S.pool.push(c);save();drawTiles();
+  const nb=[...document.querySelectorAll('#tiles .tile')].find(x=>x.dataset.club===c);if(nb)nb.classList.add('pop')});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;snap();S.pool=S.pool.filter(x=>x!==b.dataset.rm);save();drawTiles()});
 $('dbAll').addEventListener('click',()=>{snap();const have=new Set(S.pool.map(norm));dbList().forEach(e=>{if(!have.has(norm(e.n)))S.pool.push(e.n)});save();drawTiles()});
 $('fillR').addEventListener('click',()=>{const need=S.teams.length-S.pool.length,have=new Set(S.pool.map(norm)),L=shuffle(dbList().filter(e=>!have.has(norm(e.n)))).slice(0,need);
@@ -1042,7 +1100,17 @@ $('poolClr').addEventListener('click',()=>{snap();S.pool=[];save();drawTiles()})
 function assign(rand){const P=rand?shuffle(S.pool):[...S.pool];if(P.length<S.teams.length)return;
   change(()=>{S.teams.forEach((t,i)=>t.n=P[i])},true);
   say(rand?'Times sorteados! Veja quem ficou com cada um em “Participantes”.':'Times distribuídos na ordem da seleção.')}
-$('draw').addEventListener('click',()=>assign(true));
+$('draw').addEventListener('click',()=>{const P=shuffle(S.pool);if(P.length<S.teams.length)return;
+  change(()=>{S.teams.forEach((t,i)=>t.n=P[i])},true);
+  const ok=$('fxOk'),L=S.teams.map((t,i)=>({p:t.p||('Jogador '+(i+1)),n:t.n}));
+  $('fxList').innerHTML=L.map((x,i)=>`<div class="fxr" id="fx${i}"><b>${esc(x.p)}</b><i class="bd"></i><span></span></div>`).join('');
+  ok.disabled=true;ok.textContent='Sorteando…';$('fx').classList.remove('off');
+  const fast=RM(),locked=new Set(),pool=S.pool;
+  const tick=setInterval(()=>{L.forEach((x,i)=>{if(locked.has(i))return;const r=$('fx'+i),n=pool[Math.floor(Math.random()*pool.length)];r.children[1].outerHTML=badge(n,26).replace('class="bd','class="bd');r.querySelector('span').textContent=n})},70);
+  L.forEach((x,i)=>setTimeout(()=>{locked.add(i);const r=$('fx'+i);r.children[1].outerHTML=badge(x.n,26);r.querySelector('span').textContent=x.n;r.classList.add('lock');
+    if(locked.size===L.length){clearInterval(tick);ok.disabled=false;ok.textContent='Fechar'}},fast?0:700+i*320));
+  say('Times sorteados! Veja quem ficou com cada um em “Participantes”.')});
+$('fxOk').addEventListener('click',()=>$('fx').classList.add('off'));
 $('order').addEventListener('click',()=>assign(false));
 $('shufG').addEventListener('click',()=>change(()=>{const g=S.cfg.g;S.grp={};shuffle(S.teams.map(t=>t.id)).forEach((id,i)=>S.grp[id]=i%g)}));
 $('shufKo').addEventListener('click',()=>change(()=>{S.teams=shuffle(S.teams)}));
@@ -1064,9 +1132,9 @@ function showHome(){fitArt();
   $('hLib').style.display=has?'':'none';$('hLibS').textContent=has?`${has} salvo${has>1?'s':''} · histórico e ranking`:'';
   $('home').classList.remove('off');document.body.style.overflow='hidden';$('hNew').focus();
 }
-function hideHome(){$('home').classList.add('off');document.body.style.overflow=''}
-$('hNew').addEventListener('click',()=>{hideHome();const b=blank();addChamp(b)});
-$('hCont').addEventListener('click',()=>{hideHome();window.scrollTo(0,0)});
+function hideHome(cb){leave($('home'),'leave',360,()=>{document.body.style.overflow='';cb&&cb()})}
+$('hNew').addEventListener('click',()=>{const b=blank();hideHome();addChamp(b)});
+$('hCont').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'instant'});hideHome(enterMain)});
 $('hLib').addEventListener('click',()=>{hideHome();openLib()});
 $('goHome').addEventListener('click',showHome);
 full();
