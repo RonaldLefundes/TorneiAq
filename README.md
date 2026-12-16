@@ -7,13 +7,12 @@ O primeiro modelo é a **Copa DM**: um painel interativo para campeonatos entre 
 
 ## O que ele faz
 
-- **Nome editável:** toque no título para renomear a copa.
-- **Tela inicial "Qual é o seu time?":** cada pessoa escolhe o seu time, que fica destacado na tabela, nos jogos e no chaveamento, com um resumo no topo (posição, pontos, situação e próximo jogo).
-- **Formato ajustável:** de 4 a 32 times, número de grupos, classificados por grupo e jogos só de ida ou de ida e volta. Os jogos se geram sozinhos em rodadas.
-- **Fase de grupos:** tabela de cada grupo ao vivo (vitória 3, empate 1; desempate por vitórias, saldo, gols pró e confronto direto).
-- **Chaveamento completo:** resumo dos grupos e mata-mata espelhado (16 avos, oitavas, quartas, semis) até a Grande Final no centro. Se os classificados não fecham a chave, os melhores avançam direto. Empate no mata-mata vai para os pênaltis.
-- **Desfazer, apagar placares e começar um campeonato novo.**
-- Os dados ficam salvos no navegador (localStorage) do aparelho onde foram digitados.
+- **Tela inicial de configuração:** nome, formato (grupos + mata-mata, pontos corridos ou só mata-mata), número de times (4 a 64), grupos, rodadas (só ida ou ida e volta) e a fase em que o mata-mata começa (final, semi, quartas, oitavas, 16 avos).
+- **Banco de times no estilo FIFA:** 118 clubes filtrados por liga (Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Liga Portugal, Eredivisie, Brasileirão, outras da Europa, resto do mundo) e as 62 seleções das Copas de 2014, 2018, 2022 e 2026, filtradas por confederação e por Copa. Dá para sortear times ou usar uma lista inteira (por exemplo, as 32 da Copa 2022).
+- **Escudos:** clubes com escudo nas cores do time e sigla; seleções com a bandeira.
+- **Fase de grupos:** tabela ao vivo de cada grupo (vitória 3, empate 1; desempate por vitórias, saldo, gols pró e confronto direto). Se a vaga não fecha por grupo, entram os melhores colocados seguintes.
+- **Chaveamento completo:** resumo dos grupos e mata-mata espelhado até a Grande Final no centro, com pênaltis em caso de empate e folgas quando o número de times não fecha a chave.
+- **Desfazer, apagar placares e começar do zero.** Os dados ficam salvos no navegador do aparelho.
 
 ## Como usar
 
