@@ -419,7 +419,7 @@ html{scroll-behavior:smooth}
 .pane.on.back{animation:inL .32s cubic-bezier(.2,.8,.2,1) both}
 .enter .hero h1,.enter .hero .kick{animation:inL .5s cubic-bezier(.2,.8,.2,1) both}
 .enter .stats div{animation:inUp .45s cubic-bezier(.2,.8,.2,1) both}
-.enter .stats div:nth-child(2){animation-delay:.07s}.enter .stats div:nth-child(3){animation-delay:.14s}
+.enter .stats div:nth-child(2){animation-delay:.06s}.enter .stats div:nth-child(3){animation-delay:.12s}.enter .stats div:nth-child(4){animation-delay:.18s}
 .enter .grp,.enter .ko{animation:inUp .55s .12s cubic-bezier(.2,.8,.2,1) both}
 button{transition:transform .12s ease,filter .12s ease,background-color .15s}
 button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
@@ -455,11 +455,11 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
 .hero .kick{font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--lime);margin:0 0 6px}
 .hero h1{font-size:clamp(44px,10vw,84px);text-transform:uppercase;letter-spacing:.5px;overflow-wrap:anywhere;line-height:.95}
 .champLine{font:700 24px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;color:#0b1016;background:var(--lime);display:none;width:fit-content;padding:6px 16px;margin:12px 0 0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px;max-width:760px}
-.stats div{background:var(--f1);border-left:3px solid var(--lime);padding:10px 14px;display:flex;flex-direction:column}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px;max-width:760px}
+.stats div{background:var(--f1);border-left:3px solid var(--lime);padding:8px 12px;display:flex;flex-direction:column;gap:2px}
 .stats .big{font-size:clamp(22px,5.5vw,34px);color:var(--fi);text-transform:uppercase;overflow-wrap:break-word}
-@media(max-width:560px){.stats div{padding:8px 10px}.stats span{font-size:12px}}
-.stats span{font-size:13px;color:var(--fm)}
+.stats span{font:700 13px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding:8px 10px}}
 </style>
 <div class="hub"><div class="wrap">
   <button class="open hb" id="goHome" type="button">◀ Menu</button>
@@ -476,9 +476,10 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
     <h1 id="hName">Novo campeonato</h1>
     <p class="champLine" id="champLine"></p>
     <div class="stats">
-      <div><b class="big" id="stFmt">—</b><span id="stFmtL"></span></div>
-      <div><b class="big" id="stLeft">—</b><span id="stLeftL"></span></div>
-      <div><b class="big" id="stGoals">—</b><span>gols no campeonato</span></div>
+      <div><span>Formato</span><b class="big" id="stFmt">—</b></div>
+      <div><span>Jogadores</span><b class="big" id="stN">—</b></div>
+      <div><span id="stLeftL">Faltam</span><b class="big" id="stLeft">—</b></div>
+      <div><span>Gols</span><b class="big" id="stGoals">—</b></div>
     </div>
   </div>
 </header>
@@ -929,9 +930,9 @@ function render(){
   let kleft=0;B.flat().forEach(m=>{if(m.bye)return;const v=S.ko[m.id]||{},a=num(v.a),b=num(v.b);if(a!==null&&b!==null)goals+=a+b;if(!m.w)kleft++});
   const n=S.teams.length,Q=st.seeds.length;
   $('hName').textContent=S.name||'Novo campeonato';document.title=S.name?S.name+' · TorneiAq':'TorneiAq';
-  $('stFmt').textContent=md==='league'?'Pontos corridos':md==='ko'?'Mata-mata':(S.cfg.g>1?`${S.cfg.g} grupos`:'Grupo único');
-  $('stFmtL').textContent=md==='league'?`${n} participantes`:md==='ko'?`${n} participantes`:`${n} participantes`;
-  $('stLeft').textContent=md==='ko'?kleft:left;$('stLeftL').textContent=md==='gk'?'jogos até o mata-mata':'jogos restantes';
+  $('stFmt').textContent=md==='league'?'Corridos':md==='ko'?'Mata-mata':(S.cfg.g>1?`${S.cfg.g} grupos`:'Grupo único');
+  $('stN').textContent=n;
+  $('stLeft').textContent=md==='ko'?kleft:left;$('stLeftL').textContent=md==='gk'?'Jogos p/ mata-mata':'Jogos restantes';
   $('stGoals').textContent=goals;
   $('koSec').classList.toggle('off',md==='league');$('gsumW').style.display=md==='gk'?'':'none';
   if(md==='gk'){
