@@ -19,6 +19,14 @@ O primeiro modelo é a **Copa DM**: um painel interativo para campeonatos entre 
 - **Visual no estilo FIFA 15** na configuração e no campeonato: placares no estilo de transmissão, tabela e chaveamento escuros com destaque verde-limão.
 - **Desfazer, apagar placares e começar do zero.** Os dados ficam salvos no navegador do aparelho.
 
+## Instalar como app (iPhone e Android)
+
+1. Abra **https://ronaldlefundes.github.io/TorneiAq/** no Safari (iPhone) ou no Chrome (Android).
+2. Toque em **Compartilhar → Adicionar à Tela de Início**.
+3. O TorneiAq aparece com ícone próprio, abre em tela cheia e funciona sem internet depois da primeira vez.
+
+Cada aparelho guarda os próprios campeonatos. Para passar um campeonato para outra pessoa, use **🏆 Campeonatos → Backup**.
+
 ## Como usar
 
 Abra o `index.html` em qualquer navegador. Não precisa instalar nada nem ter servidor.

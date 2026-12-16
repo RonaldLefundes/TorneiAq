@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Copa DM</title>
 <meta name="claude:search" content="Modelo de campeonato entre amigos com configuração em passos no estilo de menu de videogame de futebol: formato, participantes com o time que cada um controla, seleção de times por liga ou região com sorteio entre os participantes, grupos e fase inicial do mata-mata. A classificação mostra o jogador em destaque e o time embaixo, e o chaveamento vai até a grande final.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0b1016">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="TorneiAq">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -989,6 +997,7 @@ $('cName').addEventListener('input',()=>{});
 $('clubs').innerHTML=[...CLUBS,...NATS].map(e=>`<option value="${esc(e.n)}">`).join('');
 full();
 if(firstRun)openCfg();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$|netlify\.app$|pages\.dev$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
