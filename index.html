@@ -107,7 +107,6 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
         <button type="button" id="hLib">Meus campeonatos<small id="hLibS"></small></button>
         <button type="button" class="exit" id="hExit">Sair</button>
       </div>
-      <p class="hnote" style="margin-top:14px">Grupos, mata-mata, sorteio de times e histórico · tudo salvo neste aparelho</p>
     </div>
   </div>
 </div>
@@ -139,10 +138,10 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .box{background:var(--f1);border-left:3px solid var(--lime);padding:16px;margin-top:12px}
 .tin{width:100%;height:52px;font:600 20px Inter,sans-serif;padding:0 14px}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.modes button{min-height:150px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;position:relative;background:linear-gradient(160deg,#22303d,#141c25)}
+.modes button{min-height:84px;text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative;background:linear-gradient(160deg,#22303d,#141c25)}
 .modes button b{font:700 26px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;line-height:1}
 .modes button small{color:var(--fm);font-size:14px;margin-top:6px}
-.modes button svg{position:absolute;top:14px;left:14px;opacity:.85}
+.modes button svg{flex:none;opacity:.9}
 .modes button[aria-pressed=true],.opt button[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:-3px;background:linear-gradient(160deg,#2f4a24,#18240f)}
 .opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .opt button{min-height:64px;text-align:left;padding:8px 12px;line-height:1.2}
@@ -184,7 +183,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .tile.on{outline:3px solid var(--lime);outline-offset:-3px}
 .tile.on::after{content:"✓";position:absolute;top:4px;right:6px;width:20px;height:20px;background:var(--lime);color:#0b1016;font:700 13px/20px Inter,sans-serif;border-radius:2px}
 .tile em{font-style:normal;font:600 11px Inter,sans-serif;text-transform:none;background:var(--fi);color:#0b1016;padding:1px 6px;border-radius:2px}
-.tch button{min-height:170px}
+.tch{margin-top:14px}
+.tch button{min-height:110px}
 .cur{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
 .cur div{display:flex;align-items:center;gap:8px;background:var(--f1);padding:8px 10px;border-left:3px solid var(--fl)}
 .cur div.has{border-left-color:var(--lime)}
@@ -246,21 +246,19 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   <div class="cin">
     <section class="pane" data-p="0">
       <h2>Modo de jogo</h2>
-      <p class="lead">Dê um nome à competição e escolha como o campeão será decidido.</p>
       <div class="box"><label class="fld" for="cName">Nome do campeonato</label><input class="tin" id="cName" maxlength="40" placeholder="Ex.: Copa dos Amigos"></div>
       <h3>Formato</h3>
       <div class="modes" id="segMode">
-        <button type="button" data-mode="gk"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><rect x="1" y="2" width="10" height="10"/><rect x="1" y="16" width="10" height="10"/><path d="M11 7h6v14h-6M17 14h6M23 14h4v-6h4M27 14v6h4"/></g></svg><b>Grupos + mata-mata</b><small>Fase de grupos e depois eliminatórias até a final</small></button>
-        <button type="button" data-mode="league"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="#a6f43c"><rect x="1" y="2" width="38" height="4"/><rect x="1" y="9" width="30" height="4" opacity=".75"/><rect x="1" y="16" width="22" height="4" opacity=".55"/><rect x="1" y="23" width="14" height="4" opacity=".35"/></g></svg><b>Pontos corridos</b><small>Todos contra todos; o líder é o campeão</small></button>
-        <button type="button" data-mode="ko"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><path d="M1 3h8v8H1M1 17h8v8H1M9 7h6v14H9M15 14h8M23 14h6"/><circle cx="34" cy="14" r="5"/></g></svg><b>Só mata-mata</b><small>Eliminatórias desde o primeiro jogo</small></button>
+        <button type="button" data-mode="gk"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><rect x="1" y="2" width="10" height="10"/><rect x="1" y="16" width="10" height="10"/><path d="M11 7h6v14h-6M17 14h6M23 14h4v-6h4M27 14v6h4"/></g></svg><b>Grupos + mata-mata</b></button>
+        <button type="button" data-mode="league"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="#a6f43c"><rect x="1" y="2" width="38" height="4"/><rect x="1" y="9" width="30" height="4" opacity=".75"/><rect x="1" y="16" width="22" height="4" opacity=".55"/><rect x="1" y="23" width="14" height="4" opacity=".35"/></g></svg><b>Pontos corridos</b></button>
+        <button type="button" data-mode="ko"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><path d="M1 3h8v8H1M1 17h8v8H1M9 7h6v14H9M15 14h8M23 14h6"/><circle cx="34" cy="14" r="5"/></g></svg><b>Só mata-mata</b></button>
       </div>
     </section>
 
     <section class="pane" data-p="1">
       <h2>Participantes</h2>
-      <p class="lead">Quem vai jogar? Coloque só o nome de cada pessoa. Os times são escolhidos no próximo passo.</p>
       <div class="stepper"><button type="button" id="tMinus" aria-label="Menos um participante">−</button><b id="tCount">0</b><span>participantes</span><button type="button" id="tPlus" aria-label="Mais um participante">+</button></div>
-      <div class="phead" id="phead"><span>#</span><span></span><span>Nome do participante</span><span id="pheadG"></span><span></span></div>
+      <div class="phead" id="phead" hidden><span id="pheadG"></span></div>
       <div class="plist" id="plist"></div>
       <datalist id="clubs"></datalist>
     </section>
@@ -268,23 +266,22 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     <section class="pane" data-p="2">
       <div id="tChoice">
         <h2>Times</h2>
-        <p class="lead">Como cada participante vai ganhar o seu time?</p>
         <div class="modes tch">
-          <button type="button" id="chRand"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><rect x="2" y="2" width="24" height="24" rx="3"/><rect x="14" y="8" width="24" height="18" rx="3" fill="#0b1016"/></g><g fill="#a6f43c"><circle cx="20" cy="14" r="2"/><circle cx="32" cy="20" r="2"/><circle cx="26" cy="17" r="2"/></g></svg><b>Times aleatórios</b><small>Escolha os times que entram no sorteio e o app distribui entre a galera</small></button>
-          <button type="button" id="chInd"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><circle cx="11" cy="9" r="5"/><path d="M2 26c1-6 5-9 9-9s8 3 9 9"/><path d="M27 4l9 2.5V13c0 6-4 9.5-9 11-5-1.5-9-5-9-11V6.5z"/></g></svg><b>Escolha individual</b><small>Cada participante escolhe o seu time, um de cada vez</small></button>
+          <button type="button" id="chRand"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><rect x="2" y="2" width="24" height="24" rx="3"/><rect x="14" y="8" width="24" height="18" rx="3" fill="#0b1016"/></g><g fill="#a6f43c"><circle cx="20" cy="14" r="2"/><circle cx="32" cy="20" r="2"/><circle cx="26" cy="17" r="2"/></g></svg><b>Times aleatórios</b></button>
+          <button type="button" id="chInd"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><circle cx="11" cy="9" r="5"/><path d="M2 26c1-6 5-9 9-9s8 3 9 9"/><path d="M27 4l9 2.5V13c0 6-4 9.5-9 11-5-1.5-9-5-9-11V6.5z"/></g></svg><b>Escolha individual</b></button>
         </div>
-        <h3 id="curH">Times atuais</h3>
+        <h3 id="curH">Quem joga com quem</h3>
         <div class="cur" id="curList"></div>
       </div>
       <div id="tMap" hidden>
-        <button type="button" class="tback" id="tBack">◀ Voltar às opções</button>
+        <button type="button" class="tback" id="tBack">◀ Voltar</button>
         <div class="indbar" id="indBar">
           <div class="who"><small id="indStep"></small><b id="indWho"></b></div>
           <div class="ichips" id="indChips"></div>
           <p class="msg" id="indMsg" role="status"></p>
         </div>
         <h2 id="mapT">Escolha de times</h2>
-        <p class="lead" id="mapL"></p>
+        
         <div class="pick" id="pickW">
           <div>
             <div class="cats" id="dbCat"><button type="button" data-cat="c">Clubes</button><button type="button" data-cat="n">Seleções</button></div>
@@ -298,10 +295,10 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
             <p id="poolHint"></p>
             <div class="chips" id="chips"></div>
             <div class="sbtn">
-              <button type="button" class="cta" id="draw">🎲 Sortear para os participantes</button>
-              <button type="button" id="order">Distribuir na ordem</button>
-              <button type="button" id="fillR">Completar com times aleatórios desta lista</button>
-              <button type="button" class="ghost" id="poolClr">Desmarcar tudo (todas as listas)</button>
+              <button type="button" class="cta" id="draw">🎲 Sortear</button>
+              <button type="button" id="order">Na ordem</button>
+              <button type="button" id="fillR">Completar aleatório</button>
+              <button type="button" class="ghost" id="poolClr">Limpar</button>
             </div>
             <p class="msg" id="drawMsg" role="status"></p>
           </aside>
@@ -311,20 +308,18 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 
     <section class="pane" data-p="3">
       <h2>Regras</h2>
-      <p class="lead" id="rLead"></p>
       <div id="bGroups">
         <h3>Fase de grupos</h3>
         <div class="row2"><label class="fld" id="gWrap">Número de grupos<select id="fG"></select></label><button type="button" id="shufG">Sortear grupos</button></div>
         <h3>Rodadas</h3>
         <div class="opt" id="segLegs">
-          <button type="button" data-legs="1"><b>Só ida</b><small>Cada dupla joga uma vez</small></button>
-          <button type="button" data-legs="2"><b>Ida e volta</b><small>Cada dupla joga duas vezes</small></button>
+          <button type="button" data-legs="1"><b>Só ida</b></button>
+          <button type="button" data-legs="2"><b>Ida e volta</b></button>
         </div>
         <p class="hint2" id="rdInfo"></p>
       </div>
       <div id="bKo">
         <h3>Mata-mata</h3>
-        <p class="hint2" id="kLead"></p>
         <div class="opt" id="segKo" style="margin-top:8px"></div>
         <p class="hint2" id="kInfo"></p>
         <div class="row2" id="shufKoW"><button type="button" id="shufKo">Sortear chaveamento</button></div>
@@ -375,18 +370,17 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   </div></div>
   <div class="cin">
     <section class="pane" data-lp="0">
-      <h2>Novo campeonato</h2>
-      <p class="lead">O atual fica salvo aqui. Você pode voltar a ele quando quiser.</p>
+      <h2>Novo</h2>
       <div class="newb">
-        <button type="button" id="newSame"><b>Nova edição · mesmas pessoas</b><small id="newSameS"></small></button>
-        <button type="button" id="newBlank"><b>Novo do zero</b><small>Participantes e regras novos</small></button>
+        <button type="button" id="newSame"><b>Mesmas pessoas</b><small id="newSameS"></small></button>
+        <button type="button" id="newBlank"><b>Do zero</b></button>
       </div>
       <h3>Salvos</h3>
       <div class="lcards" id="lcards"></div>
       <details class="bk"><summary>Backup</summary>
-        <p class="hint2">Os campeonatos ficam salvos neste navegador. Para não perder ou levar para outro aparelho, gere um backup e guarde o texto (num bloco de notas, por exemplo). Para restaurar, cole o texto e toque em “Restaurar”.</p>
+        <p class="hint2">Guarde o texto para não perder ou levar para outro aparelho.</p>
         <textarea id="bkTxt" aria-label="Texto do backup"></textarea>
-        <div class="row2"><button type="button" id="bkMake">Gerar e copiar backup</button><button type="button" id="bkLoad">Restaurar backup</button></div>
+        <div class="row2"><button type="button" id="bkMake">Copiar backup</button><button type="button" id="bkLoad">Restaurar</button></div>
         <p class="msg" id="bkMsg" role="status"></p>
       </details>
     </section>
@@ -395,7 +389,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
       <p class="lead" id="galLead"></p>
       <div class="gal" id="gal"></div>
       <h3>Ranking geral</h3>
-      <p class="hint2">Soma de todos os campeonatos salvos, por jogador. Conta jogos da fase de grupos e do mata-mata (empate decidido nos pênaltis conta como empate).</p>
+      
       <div class="scroll"><table class="rk"><thead><tr><th>#</th><th style="text-align:left">Jogador</th><th>🏆</th><th>Vice</th><th>Camp.</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>SG</th><th>Aprov.</th></tr></thead><tbody id="rank"></tbody></table></div>
     </section>
   </div>
@@ -447,7 +441,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
 </style>
 <div class="fx off" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxT"><div class="fxb"><h3 id="fxT">Sorteio <span>dos times</span></h3><div id="fxList"></div><button type="button" class="cta" id="fxOk" disabled>Sorteando…</button></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<div class="bye off" id="bye" role="dialog" aria-modal="true" aria-labelledby="byeT"><div><h2 id="byeT">Até a <span>próxima!</span></h2><p>Seus campeonatos estão salvos neste aparelho. Para fechar o app, deslize ele para cima na lista de apps abertos.</p><button type="button" id="byeBack">Voltar ao menu</button></div></div>
+<div class="bye off" id="bye" role="dialog" aria-modal="true" aria-labelledby="byeT"><div><h2 id="byeT">Até a <span>próxima!</span></h2><p>Tudo salvo. Deslize o app para cima para fechar.</p><button type="button" id="byeBack">Menu</button></div></div>
 
 <style>
 .hub{position:sticky;top:0;z-index:10;background:rgba(11,16,22,.96);border-bottom:2px solid var(--lime);backdrop-filter:blur(6px)}
@@ -479,7 +473,6 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
 </div></div>
 <header class="hero">
   <div class="wrap">
-    <p class="kick">Central do campeonato</p>
     <h1 id="hName">Novo campeonato</h1>
     <p class="champLine" id="champLine"></p>
     <div class="stats">
@@ -509,7 +502,8 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
 .game .t.r{justify-content:flex-end;text-align:right}
 .game .t.r .nb{align-items:flex-end}
 .game .nb b{font:700 18px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.3px}
-.game .nb small{color:var(--fm)}
+.game .nb small{color:var(--fm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.game .nb{max-width:100%}
 .game .t.w .nb b{color:var(--lime)}
 .score{display:flex;align-items:center;background:#0b1016;border:1px solid var(--fl);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding:0 6px}
 .score input{width:44px;height:44px;border:0;background:transparent;color:var(--fi);font:700 24px "Barlow Condensed",Inter,sans-serif;border-radius:0}
@@ -598,7 +592,6 @@ tr.out td{opacity:.6}
     <p class="lead" id="koSub"></p>
     <div id="gsumW"><h3>Fase de grupos</h3><div class="gsum" id="gsum"></div></div>
     <h3 style="margin-top:26px">Mata-mata</h3>
-    <p class="swipe">Arraste para o lado para ver o chaveamento inteiro.</p>
     <div class="brk" id="brk"></div>
   </div>
 </section>
@@ -901,12 +894,9 @@ function drawGroups(st){
   $('groups').innerHTML=st.gs.map((ids,gi)=>{
     const games=st.rs[gi].map((m,ri)=>`<div class="rd" id="rd${gi}-${ri}">Rodada ${ri+1}</div>`+m.map(g=>{const r=S.sc[g.k]||{};
       return `<div class="game" data-g="${gi}" data-k="${g.k}"><span class="t r" data-w="${g.x}">${NB(g.x)}${bdg(g.x,24)}</span><span class="score">${inp(g.k,g.x,r[g.x],'gols de '+nm(g.x))}<i>–</i>${inp(g.k,g.y,r[g.y],'gols de '+nm(g.y))}</span><span class="t" data-w="${g.y}">${bdg(g.y,24)}${NB(g.y)}</span></div>`}).join('')).join('');
-    const adv=lg?'O líder ao fim das rodadas é o campeão.':'Barra verde = vaga no mata-mata.';
     return `<section class="grp"><h2>${lg?'Pontos corridos':many?gName(gi):'Fase de grupos'}</h2>
-      <p class="lead">${S.cfg.legs==2?'Ida e volta: cada um enfrenta os outros duas vezes.':'Cada um enfrenta os outros uma vez.'} ${adv}</p>
       <div class="gin"><div><p class="sub">Jogos</p>${games}</div>
-      <div${gi?'':' id="tabela"'}><p class="sub">Classificação</p><div class="scroll"><table><thead><tr><th>#</th><th class="n">Jogador / time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead><tbody id="tab${gi}"></tbody></table></div>
-      <p class="note">Vitória 3, empate 1. Desempate: vitórias, saldo, gols pró e confronto direto.</p></div></div></section>`}).join('');
+      <div${gi?'':' id="tabela"'}><p class="sub">Classificação</p><div class="scroll"><table><thead><tr><th>#</th><th class="n">Jogador</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead><tbody id="tab${gi}"></tbody></table></div></div></div></section>`}).join('');
   $('navTab').style.display=$('navKo').style.display='';if(!st.gs.length)$('navTab').style.display='none';if(mode()==='league')$('navKo').style.display='none';
 }
 function card(m){
@@ -940,15 +930,15 @@ function render(){
   const n=S.teams.length,Q=st.seeds.length;
   $('hName').textContent=S.name||'Novo campeonato';document.title=S.name?S.name+' · TorneiAq':'TorneiAq';
   $('stFmt').textContent=md==='league'?'Pontos corridos':md==='ko'?'Mata-mata':(S.cfg.g>1?`${S.cfg.g} grupos`:'Grupo único');
-  $('stFmtL').textContent=md==='league'?`${n} participantes`:md==='ko'?`${n} participantes · começa na ${PH[pow2(n)]}`:`${n} participantes · ${Q} vão para ${PH[pow2(Q)]}`;
+  $('stFmtL').textContent=md==='league'?`${n} participantes`:md==='ko'?`${n} participantes`:`${n} participantes`;
   $('stLeft').textContent=md==='ko'?kleft:left;$('stLeftL').textContent=md==='gk'?'jogos até o mata-mata':'jogos restantes';
   $('stGoals').textContent=goals;
   $('koSec').classList.toggle('off',md==='league');$('gsumW').style.display=md==='gk'?'':'none';
   if(md==='gk'){
     $('gsum').innerHTML=st.tabs.map((t,gi)=>`<div class="gs"><b class="h">${S.cfg.g>1?gName(gi):'Classificação'}</b>${t.map((x,i)=>`<div class="${qs.has(x.id)?'q':''}"><span>${i+1}º ${bdg(x.id,18)}${NB(x.id,'span')}</span><span>${x.p} pts</span></div>`).join('')}</div>`).join('');
     const out=st.tabs.flat().filter(x=>!qs.has(x.id)).map(x=>x.n),ot=out.length?(out.length===1?out[0]:out.slice(0,-1).join(', ')+' e '+out.at(-1)):'';
-    $('koSub').textContent=left?`Chaveamento provisório: muda conforme as tabelas. Faltam ${left} jogo${left>1?'s':''} na fase de grupos${ot?' · hoje fora: '+ot:''}.`:`Fase de grupos encerrada${ot?' · eliminado'+(out.length>1?'s':'')+': '+ot:''}. Agora é mata-mata!`}
-  else if(md==='ko')$('koSub').textContent=`Mata-mata direto com ${n} participantes, começando na ${PH[pow2(n)]}.${pow2(n)>n?` ${pow2(n)-n} avança${pow2(n)-n>1?'m':''} direto na primeira fase.`:''}`;
+    $('koSub').textContent=left?`Provisório · faltam ${left} jogo${left>1?'s':''}`:''}
+  else if(md==='ko')$('koSub').textContent='';
   const nameH=(id,l)=>`<span class="nmr">${id?bdg(id,20)+NB(id):'<span class="nb"><b>A definir</b></span>'}</span>${l?`<small>${esc(l)}</small>`:''}`;
   B.forEach(ms=>ms.forEach(m=>{
     if(m.bye){$(m.id+'-na').innerHTML=nameH(m.A||m.B,[(m.A?m.la:m.lb),'avança direto'].filter(Boolean).join(' · '));return}
@@ -995,7 +985,7 @@ function drawTiles(){
 }
 function drawInd(){
   const n=S.teams.length,me=S.teams[TV.cur],done=S.teams.filter(t=>t.n).length;
-  $('indStep').textContent=done===n?`Todos os ${n} participantes já têm time ✓ · toque num nome para trocar`:`Participante ${TV.cur+1} de ${n} · ${done} com time`;
+  $('indStep').textContent=done===n?'Todos com time ✓':`${done} de ${n} escolheram`;
   $('indWho').innerHTML=`Time de <span>${esc(pname(me,TV.cur))}</span>`;
   $('indChips').innerHTML=S.teams.map((t,i)=>`<button type="button" data-who="${i}" class="${t.n?'has':''}" aria-current="${i===TV.cur}">${badge(t.n||pname(t,i),18)}${esc(pname(t,i))}</button>`).join('');
   const c=$('indChips').querySelector('[aria-current=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
@@ -1008,7 +998,6 @@ function setTMode(m){TV.mode=m;$('tChoice').hidden=!!m;$('tMap').hidden=!m;
   if(m){const ind=m==='ind';$('indBar').hidden=!ind;$('selp').style.display=ind?'none':'';$('pickW').style.gridTemplateColumns=ind?'minmax(0,1fr)':'';
     $('dbAll').style.display=$('dbNone').style.display=ind?'none':'';
     $('mapT').textContent=ind?'Escolha individual':'Times aleatórios';
-    $('mapL').textContent=ind?'Toque no time do participante em destaque. Depois o app passa para o próximo.':'Selecione os times que entram no sorteio (pelo menos um por participante) e toque em “Sortear”.';
     if(ind){const f=S.teams.findIndex(t=>!t.n);TV.cur=f<0?0:f}
     drawDB();const p=$('tMap');p.classList.remove('fwdi');void p.offsetWidth;p.classList.add('fwdi')}
   else drawCur();
@@ -1016,33 +1005,31 @@ function setTMode(m){TV.mode=m;$('tChoice').hidden=!!m;$('tMap').hidden=!m;
 function drawPool(){
   const n=S.teams.length,p=S.pool.length;
   $('poolN').textContent=p;
-  $('chips').innerHTML=S.pool.map(c=>`<button type="button" data-rm="${esc(c)}" aria-label="Tirar ${esc(c)}">${badge(c,18)}${esc(c)}</button>`).join('')||'<span class="hint2">Nenhum time selecionado ainda. Toque nos times ao lado.</span>';
-  $('poolHint').textContent=p<n?`Selecione pelo menos ${n} times para os ${n} participantes (faltam ${n-p}).`:p===n?`Um time para cada participante. Pronto para sortear!`:`${p} times para ${n} participantes: ${p-n} ficarão de fora no sorteio.`;
+  $('chips').innerHTML=S.pool.map(c=>`<button type="button" data-rm="${esc(c)}" aria-label="Tirar ${esc(c)}">${badge(c,18)}${esc(c)}</button>`).join('')||'';
+  $('poolHint').textContent=p<n?`Faltam ${n-p}`:'';
   $('draw').disabled=p<n;$('order').disabled=p<n;$('fillR').disabled=p>=n;$('poolClr').disabled=!p;
 }
 function drawPlist(){
   const c=S.cfg,n=S.teams.length,st=state(),showG=c.mode==='gk'&&c.g>1,gOf={};st.gs.forEach((ids,gi)=>ids.forEach(id=>gOf[id]=gi));
   const gopts=gi=>Array.from({length:c.g},(_,i)=>`<option value="${i}"${i===gi?' selected':''}>${String.fromCharCode(65+i)}</option>`).join('');
   $('pheadG').textContent=showG?'Grupo':'';
-  $('plist').innerHTML=S.teams.map((t,i)=>`<div class="prow${t.n?' has':''}"><span class="no">${i+1}</span><span data-b="${t.id}" class="bd">${badge(t.n||t.p,28)}</span><input class="pp" data-pp="${t.id}" value="${esc(t.p||'')}" maxlength="24" placeholder="Nome do participante ${i+1}" aria-label="Participante ${i+1}">${showG?`<select class="gsel" data-tg="${t.id}" aria-label="Grupo">${gopts(gOf[t.id])}</select>`:'<span></span>'}<button type="button" class="del" data-del="${t.id}" aria-label="Retirar participante ${i+1}" ${n<=4?'disabled':''}>✕</button></div>`).join('');
+  $('plist').innerHTML=S.teams.map((t,i)=>`<div class="prow${t.n?' has':''}"><span class="no">${i+1}</span><span data-b="${t.id}" class="bd">${badge(t.n||t.p,28)}</span><input class="pp" data-pp="${t.id}" value="${esc(t.p||'')}" maxlength="24" placeholder="Nome" aria-label="Participante ${i+1}">${showG?`<select class="gsel" data-tg="${t.id}" aria-label="Grupo">${gopts(gOf[t.id])}</select>`:'<span></span>'}<button type="button" class="del" data-del="${t.id}" aria-label="Retirar participante ${i+1}" ${n<=4?'disabled':''}>✕</button></div>`).join('');
   $('tCount').textContent=n;$('tMinus').disabled=n<=4;$('tPlus').disabled=n>=64;
 }
 function drawRules(){
   const c=S.cfg,n=S.teams.length,md=c.mode,st=state();
   document.querySelectorAll('#segLegs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.legs===c.legs));
   $('bGroups').style.display=md==='ko'?'none':'';$('gWrap').style.display=md==='gk'?'':'none';$('shufG').style.display=md==='gk'&&c.g>1?'':'none';
-  $('rLead').textContent=md==='gk'?'Monte a fase de grupos e escolha em que fase começa o mata-mata.':md==='league'?'Todos contra todos num grupo só.':'Eliminatórias diretas: a ordem dos participantes define os confrontos.';
   const maxG=Math.max(1,Math.floor(n/2));
   $('fG').innerHTML=Array.from({length:maxG},(_,i)=>`<option value="${i+1}"${i+1===c.g?' selected':''}>${i+1} grupo${i?'s':''}${i?` (${Math.floor(n/(i+1))}${n%(i+1)?'–'+Math.ceil(n/(i+1)):''} cada)`:''}</option>`).join('');
   const rds=st.rs.reduce((m,r)=>Math.max(m,r.length),0),gg=st.rs.reduce((s,r)=>s+r.flat().length,0);
-  $('rdInfo').textContent=md==='ko'?'':`${rds} rodadas · ${gg} jogos${md==='gk'&&c.g>1?' somando todos os grupos':''}.`;
+  $('rdInfo').textContent=md==='ko'?'':`${rds} rodadas · ${gg} jogos`;
   $('bKo').style.display=md==='league'?'none':'';
-  $('kLead').textContent=md==='ko'?'A fase inicial depende do número de participantes.':'Em que fase o mata-mata começa. Isso define quantos saem da fase de grupos.';
   if(md==='gk'){const opts=Object.keys(PH).map(Number).filter(q=>q<=n);
-    $('segKo').innerHTML=opts.map(q=>`<button type="button" data-q="${q}" aria-pressed="${q===c.q}"><b>${PH[q]}</b><small>${q} classificados</small></button>`).join('');
+    $('segKo').innerHTML=opts.map(q=>`<button type="button" data-q="${q}" aria-pressed="${q===c.q}"><b>${PH[q]}</b><small>${q} times</small></button>`).join('');
     const G=st.gs.length,per=c.q/G;
-    $('kInfo').textContent=G>1?(Number.isInteger(per)?`Avançam os ${per} primeiros de cada grupo.`:(Math.floor(per)?`Avançam os ${Math.floor(per)} primeiros de cada grupo e os ${c.q-Math.floor(per)*G} melhores ${Math.floor(per)+1}º colocados.`:`Avançam os ${c.q} melhores primeiros colocados.`)):`Avançam os ${c.q} primeiros da tabela.`;
-  }else{$('segKo').innerHTML='';const P=pow2(n);$('kInfo').textContent=md==='ko'?`${n} participantes → começa na ${PH[P]}${P>n?`, com ${P-n} folga${P-n>1?'s':''} para os primeiros da lista`:''}.`:''}
+    $('kInfo').textContent=G>1?(Number.isInteger(per)?`${per} por grupo`:(Math.floor(per)?`${Math.floor(per)} por grupo + ${c.q-Math.floor(per)*G} melhores ${Math.floor(per)+1}º`:`${c.q} melhores 1º`)):'';
+  }else{$('segKo').innerHTML='';const P=pow2(n);$('kInfo').textContent=md==='ko'?`Começa na ${PH[P]}`:''}
   $('shufKoW').style.display=md==='ko'?'':'none';
 }
 function drawCfg(){
@@ -1055,7 +1042,7 @@ function drawCfg(){
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===STEP));
   $('prev').style.visibility=STEP?'visible':'hidden';$('next').textContent=STEP<3?'Próximo ▶':'Iniciar campeonato ▶';
   const B=bracket(st.seeds),kg=B.flat().filter(m=>!m.bye).length,gg=md==='ko'?0:st.rs.reduce((s,r)=>s+r.flat().length,0),n=S.teams.length,wt=S.teams.filter(t=>t.n).length;
-  $('sum').innerHTML=`<b>${n} participantes</b> · ${wt} com time · ${gg+kg} jogos${md==='gk'?` (${gg} nos grupos + ${kg} no mata-mata)`:''}`;
+  $('sum').innerHTML=`<b>${n} participantes</b> · ${gg+kg} jogos`;
 }
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function leave(el,cls,ms,cb){if(RM()){el.classList.add('off');cb&&cb();return}el.classList.add(cls);setTimeout(()=>{el.classList.remove(cls);el.classList.add('off');cb&&cb()},ms)}
@@ -1084,7 +1071,7 @@ const fmtName=x=>x.cfg.mode==='league'?'Pontos corridos':x.cfg.mode==='ko'?'Só 
 const dt=ms=>{try{return new Date(ms).toLocaleDateString('pt-BR')}catch(e){return ''}};
 function nextName(n){const m=String(n||'Campeonato').match(/^(.*?)(\d+)\s*$/);return m?m[1]+(+m[2]+1):(n||'Campeonato')+' 2'}
 function drawLib(){
-  $('newSameS').textContent=`${S.teams.map(t=>t.p||t.n).filter(Boolean).slice(0,6).join(', ')}${S.teams.length>6?'…':''} · mesmas regras, times em branco para sortear`;
+  $('newSameS').textContent=S.teams.map(t=>t.p||t.n).filter(Boolean).slice(0,6).join(', ')+(S.teams.length>6?'…':'');
   const L=[...LIB.list].sort((a,b)=>(b.state.updated||b.state.created||0)-(a.state.updated||a.state.created||0));
   $('lcards').innerHTML=L.map(e=>{const x=e.state,r=withS(x,summary),cur=e.id===LIB.cur;
     const who=id=>{const t=x.teams.find(t=>t.id===id)||{};return esc(t.p&&t.n?`${t.p} (${t.n})`:(t.p||t.n||'?'))};
@@ -1099,7 +1086,7 @@ function drawLib(){
       if(p.j||r.champ===t.id)a.c++;a.j+=p.j;a.v+=p.v;a.e+=p.e;a.d+=p.d;a.gp+=p.gp;a.gc+=p.gc;if(r.champ===t.id)a.tit++;if(r.vice===t.id)a.vic++});
     if(r.champ){const c=x.teams.find(t=>t.id===r.champ),v=x.teams.find(t=>t.id===r.vice);gal.push({x,c,v,when:x.updated||x.created})}});
   gal.sort((a,b)=>b.when-a.when);
-  $('galLead').textContent=gal.length?`${gal.length} campeonato${gal.length>1?'s':''} com campeão definido.`:'Nenhum campeonato terminou ainda. Quando uma final (ou os pontos corridos) acabar, o campeão aparece aqui.';
+  $('galLead').textContent=gal.length?'':'Nenhum campeão ainda.';
   $('gal').innerHTML=gal.map(g=>`<div class="gc">${badge(g.c.n||g.c.p,40)}<span class="nb"><i>${esc(g.x.name||'')} · ${dt(g.when)}</i><b>${esc(g.c.p||g.c.n)}</b><small>${esc(g.c.p&&g.c.n?g.c.n:'')}${g.v?` · vice: ${esc(g.v.p||g.v.n)}`:''}</small></span></div>`).join('');
   const R=Object.values(agg).sort((a,b)=>b.tit-a.tit||b.vic-a.vic||(b.v*3+b.e)-(a.v*3+a.e)||(b.gp-b.gc)-(a.gp-a.gc));
   $('rank').innerHTML=R.map((a,i)=>`<tr><td>${i+1}º</td><td class="n">${esc(a.n)}</td><td class="tt">${a.tit}</td><td>${a.vic}</td><td>${a.c}</td><td>${a.j}</td><td>${a.v}</td><td>${a.e}</td><td>${a.d}</td><td>${a.gp}</td><td>${a.gp-a.gc>0?'+':''}${a.gp-a.gc}</td><td>${a.j?Math.round((a.v*3+a.e)/(a.j*3)*100)+'%':'—'}</td></tr>`).join('')||'<tr><td colspan="12">Sem jogos ainda.</td></tr>';
@@ -1170,10 +1157,10 @@ $('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-club]');
   if(TV.mode==='ind'){const me=S.teams[TV.cur],ow=S.teams.find(x=>norm(x.n)===k);
     if(ow&&ow!==me){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('indMsg').textContent=`${c} já é de ${pname(ow,S.teams.indexOf(ow))}.`;return}
     snap();me.n=ow===me?'':c;save();drawMain();
-    $('indMsg').textContent=me.n?`${pname(me,TV.cur)} vai de ${c}!`:`${pname(me,TV.cur)} ficou sem time.`;
+    $('indMsg').textContent='';
     if(me.n){const n=S.teams.length;let nx=-1;for(let s=1;s<=n;s++){const q=(TV.cur+s)%n;if(!S.teams[q].n){nx=q;break}}
       if(nx>=0){setTimeout(()=>{TV.cur=nx;drawTiles();const w=$('indWho');w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')},RM()?0:450)}
-      else $('indMsg').textContent=`${pname(me,TV.cur)} vai de ${c}! Todos já têm time — toque em “Próximo ▶” para as regras.`}
+      else $('indMsg').textContent='Todos com time ✓'}
     drawTiles();const nb=[...document.querySelectorAll('#tiles .tile')].find(x=>x.dataset.club===c);if(nb)nb.classList.add('pop');return}
   snap();
   if(S.pool.some(x=>norm(x)===k))S.pool=S.pool.filter(x=>norm(x)!==k);else S.pool.push(c);save();drawTiles();
@@ -1181,13 +1168,13 @@ $('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-club]');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;snap();S.pool=S.pool.filter(x=>x!==b.dataset.rm);save();drawTiles()});
 $('dbAll').addEventListener('click',()=>{snap();const have=new Set(S.pool.map(norm));dbList().forEach(e=>{if(!have.has(norm(e.n)))S.pool.push(e.n)});save();drawTiles()});
 $('fillR').addEventListener('click',()=>{const need=S.teams.length-S.pool.length,have=new Set(S.pool.map(norm)),L=shuffle(dbList().filter(e=>!have.has(norm(e.n)))).slice(0,need);
-  if(!L.length){say('Não há mais times nesta lista. Troque de liga com as setas.');return}snap();S.pool.push(...L.map(e=>e.n));save();drawTiles();
-  if(S.pool.length<S.teams.length)say(`Esta lista só tinha ${L.length}. Troque de liga e complete o resto.`)});
+  if(!L.length){say('Lista sem mais times');return}snap();S.pool.push(...L.map(e=>e.n));save();drawTiles();
+  if(S.pool.length<S.teams.length)say(`Faltam ${S.teams.length-S.pool.length}`)});
 $('dbNone').addEventListener('click',()=>{const rm=new Set(dbList().map(e=>norm(e.n)));snap();S.pool=S.pool.filter(x=>!rm.has(norm(x)));save();drawTiles()});
 $('poolClr').addEventListener('click',()=>{snap();S.pool=[];save();drawTiles()});
 function assign(rand){const P=rand?shuffle(S.pool):[...S.pool];if(P.length<S.teams.length)return;
   change(()=>{S.teams.forEach((t,i)=>t.n=P[i])},true);
-  say(rand?'Times sorteados! Veja quem ficou com cada um em “Participantes”.':'Times distribuídos na ordem da seleção.')}
+  }
 $('draw').addEventListener('click',()=>{const P=shuffle(S.pool);if(P.length<S.teams.length)return;
   change(()=>{S.teams.forEach((t,i)=>t.n=P[i])},true);
   const ok=$('fxOk'),L=S.teams.map((t,i)=>({p:t.p||('Jogador '+(i+1)),n:t.n}));
@@ -1197,7 +1184,7 @@ $('draw').addEventListener('click',()=>{const P=shuffle(S.pool);if(P.length<S.te
   const tick=setInterval(()=>{L.forEach((x,i)=>{if(locked.has(i))return;const r=$('fx'+i),n=pool[Math.floor(Math.random()*pool.length)];r.children[1].outerHTML=badge(n,26).replace('class="bd','class="bd');r.querySelector('span').textContent=n})},70);
   L.forEach((x,i)=>setTimeout(()=>{locked.add(i);const r=$('fx'+i);r.children[1].outerHTML=badge(x.n,26);r.querySelector('span').textContent=x.n;r.classList.add('lock');
     if(locked.size===L.length){clearInterval(tick);ok.disabled=false;ok.textContent='Fechar'}},fast?0:700+i*320));
-  say('Times sorteados! Veja quem ficou com cada um em “Participantes”.')});
+  });
 $('fxOk').addEventListener('click',()=>$('fx').classList.add('off'));
 $('chRand').addEventListener('click',()=>setTMode('rand'));
 $('chInd').addEventListener('click',()=>setTMode('ind'));
@@ -1220,8 +1207,8 @@ addEventListener('resize',fitArt);
 function showHome(){fitArt();
   const has=LIB.list.length,cur=LIB.list.find(e=>e.id===LIB.cur);
   $('hCont').style.display=cur?'':'none';
-  if(cur){const r=withS(cur.state,summary);$('hContS').textContent=`${cur.state.name||'Novo campeonato'} · ${r.champ?'campeão definido':r.played+' jogo'+(r.played===1?'':'s')+' disputado'+(r.played===1?'':'s')}`}
-  $('hLib').style.display=has?'':'none';$('hLibS').textContent=has?`${has} salvo${has>1?'s':''} · histórico e ranking`:'';
+  if(cur){const r=withS(cur.state,summary);$('hContS').textContent=cur.state.name||'Sem nome'}
+  $('hLib').style.display=has?'':'none';$('hLibS').textContent='';
   $('home').classList.remove('off');document.body.style.overflow='hidden';$('hNew').focus();
 }
 function hideHome(cb){leave($('home'),'leave',360,()=>{document.body.style.overflow='';cb&&cb()})}
