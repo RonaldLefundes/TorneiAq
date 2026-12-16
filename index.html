@@ -93,8 +93,9 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .eds{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .eds button{min-height:38px;font-size:14px;padding:0 12px}
 .eds button[aria-pressed=true]{background:var(--fi);color:#0b1016}
-.srch{display:flex;gap:6px;margin-top:8px}
-.srch input{flex:1;height:44px;font:16px Inter,sans-serif;padding:0 12px}
+.srch{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.srch input{flex:1 1 180px;height:44px;font:16px Inter,sans-serif;padding:0 12px}
+.srch button{flex:1 1 auto}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-top:10px;max-height:480px;overflow-y:auto;padding:2px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;min-height:118px;text-align:center;font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;line-height:1.1;position:relative;background:linear-gradient(180deg,#1f2b37,#141c25)!important}
 .tile small{font:500 11px Inter,sans-serif;text-transform:none;color:var(--fm)}
@@ -167,7 +168,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
           <div class="cats" id="dbCat"><button type="button" data-cat="c">Clubes</button><button type="button" data-cat="n">Seleções</button></div>
           <div class="lnav"><button type="button" id="lPrev" aria-label="Liga anterior">◀</button><div><b id="lName"></b><small id="lSub"></small></div><button type="button" id="lNext" aria-label="Próxima liga">▶</button></div>
           <div class="eds" id="dbEd"></div>
-          <div class="srch"><input id="dbq" type="search" placeholder="Buscar time" aria-label="Buscar time"><button type="button" id="dbAll">Selecionar todos</button></div>
+          <div class="srch"><input id="dbq" type="search" placeholder="Buscar time" aria-label="Buscar time"><button type="button" id="dbAll">Selecionar todos</button><button type="button" id="dbNone">Desmarcar todos</button></div>
           <div class="tiles" id="tiles"></div>
         </div>
         <aside class="selp">
@@ -178,7 +179,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
             <button type="button" class="cta" id="draw">🎲 Sortear para os participantes</button>
             <button type="button" id="order">Distribuir na ordem</button>
             <button type="button" id="fillR">Completar com times aleatórios desta lista</button>
-            <button type="button" class="ghost" id="poolClr">Limpar seleção</button>
+            <button type="button" class="ghost" id="poolClr">Desmarcar tudo (todas as listas)</button>
           </div>
           <p class="msg" id="drawMsg" role="status"></p>
         </aside>
@@ -810,7 +811,7 @@ function drawTiles(){
   const L=dbList(),pool=new Set(S.pool.map(norm)),who={};S.teams.forEach(t=>{if(t.n)who[norm(t.n)]=t.p||'em uso'});
   const sub=e=>e.t==='c'?(e.ct?flag(e.ct)+' ':'')+LG[e.lg][0]:e.ed.map(x=>"'"+x).join(' ');
   $('tiles').innerHTML=L.map(e=>{const k=norm(e.n),on=pool.has(k);return `<button type="button" class="tile${on?' on':''}" data-club="${esc(e.n)}" aria-pressed="${on}">${badge(e.n,40)}<span>${esc(e.n)}</span><small>${esc(sub(e))}</small>${who[k]?`<em>${esc(who[k])}</em>`:''}</button>`}).join('')||'<p class="hint2">Nenhum time encontrado.</p>';
-  $('dbAll').disabled=!L.length;
+  $('dbAll').disabled=!L.length||L.every(e=>pool.has(norm(e.n)));$('dbNone').disabled=!L.some(e=>pool.has(norm(e.n)));
   drawPool();
 }
 function drawPool(){
@@ -968,6 +969,7 @@ $('dbAll').addEventListener('click',()=>{snap();const have=new Set(S.pool.map(no
 $('fillR').addEventListener('click',()=>{const need=S.teams.length-S.pool.length,have=new Set(S.pool.map(norm)),L=shuffle(dbList().filter(e=>!have.has(norm(e.n)))).slice(0,need);
   if(!L.length){say('Não há mais times nesta lista. Troque de liga com as setas.');return}snap();S.pool.push(...L.map(e=>e.n));save();drawTiles();
   if(S.pool.length<S.teams.length)say(`Esta lista só tinha ${L.length}. Troque de liga e complete o resto.`)});
+$('dbNone').addEventListener('click',()=>{const rm=new Set(dbList().map(e=>norm(e.n)));snap();S.pool=S.pool.filter(x=>!rm.has(norm(x)));save();drawTiles()});
 $('poolClr').addEventListener('click',()=>{snap();S.pool=[];save();drawTiles()});
 function assign(rand){const P=rand?shuffle(S.pool):[...S.pool];if(P.length<S.teams.length)return;
   change(()=>{S.teams.forEach((t,i)=>t.n=P[i])},true);
