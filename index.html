@@ -55,6 +55,15 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .hm button small{font:500 13px Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--fm);margin-top:3px;overflow-wrap:anywhere}
 .hm .main{background:var(--lime);color:#0b1016;min-height:72px;font-size:30px}
 .hm button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hm .exit{min-height:48px;font-size:18px;background:transparent;border:1px solid rgba(255,255,255,.18);color:#c9d6e2}
+.home:not(.off) .hm button:nth-child(4){animation-delay:.46s}
+.bye{position:fixed;inset:0;z-index:99;background:#0b1016;color:var(--fi);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.bye.off{display:none}
+.bye div{animation:inUp .4s ease both;max-width:360px}
+.bye h2{font:700 52px/1 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase}
+.bye h2 span{color:var(--lime)}
+.bye p{color:var(--fm);margin:12px 0 20px}
+.bye button{background:var(--f2);color:var(--fi);border:1px solid var(--fl);border-radius:4px;font:700 18px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;padding:0 22px}
 .hnote{text-align:center;font-size:12px;color:#8fa1b3;margin:0}
 </style>
 <div class="home" id="home" role="dialog" aria-modal="true" aria-labelledby="homeT">
@@ -96,6 +105,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
         <button type="button" class="main" id="hNew">Montar campeonato</button>
         <button type="button" id="hCont">Continuar<small id="hContS"></small></button>
         <button type="button" id="hLib">Meus campeonatos<small id="hLibS"></small></button>
+        <button type="button" class="exit" id="hExit">Sair</button>
       </div>
       <p class="hnote" style="margin-top:14px">Grupos, mata-mata, sorteio de times e histórico · tudo salvo neste aparelho</p>
     </div>
@@ -114,6 +124,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .cbar h1{font-size:clamp(26px,5vw,36px);text-transform:uppercase;letter-spacing:.5px;flex:1}
 .cbar h1 span{color:var(--lime)}
 .cx{width:44px;padding:0;font-size:20px}
+.cfgw .mh{flex:none;background:var(--lime);color:#0b1016;border:0;font:700 16px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;padding:0 12px}
+@media(max-width:560px){.cbar h1{font-size:22px}}
 .steps{display:flex;gap:4px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
 .steps button{flex:1 0 auto;min-height:42px;font:700 17px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);border:0;padding:0 18px;background:var(--f1);color:var(--fm)}
 .steps button i{font-style:normal;color:var(--lime);margin-right:6px}
@@ -141,15 +153,15 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .stepper b{font:700 44px "Barlow Condensed",Inter,sans-serif;min-width:56px;text-align:center;color:var(--lime)}
 .stepper span{color:var(--fm);text-transform:uppercase;font:600 16px "Barlow Condensed",Inter,sans-serif;letter-spacing:.5px}
 .plist{display:grid;gap:6px;margin-top:12px}
-.prow{display:grid;grid-template-columns:28px 32px minmax(0,1.2fr) minmax(0,1fr) auto auto;align-items:center;gap:8px;background:var(--f1);padding:6px 8px;border-left:3px solid var(--fl)}
+.prow{display:grid;grid-template-columns:28px 32px minmax(0,1fr) auto auto;align-items:center;gap:8px;background:var(--f1);padding:6px 8px;border-left:3px solid var(--fl)}
 .prow.has{border-left-color:var(--lime)}
 .prow .no{font:700 20px "Barlow Condensed",Inter,sans-serif;color:var(--fm);text-align:center}
 .prow input{height:44px;font:600 16px Inter,sans-serif;padding:0 10px;width:100%}
 .prow input.pp{font-weight:700}
 .prow select{padding:0 6px;min-width:52px}
 .prow .del{width:44px;padding:0;color:var(--fm)}
-.phead{display:grid;grid-template-columns:28px 32px minmax(0,1.2fr) minmax(0,1fr) auto auto;gap:8px;padding:0 8px;font:600 13px Inter,sans-serif;color:var(--fm);text-transform:uppercase;letter-spacing:.4px}
-@media(max-width:560px){.prow,.phead{grid-template-columns:24px 28px minmax(0,1fr) auto}.prow input.tt{grid-column:3/4}.prow .gsel{grid-column:4}.phead{display:none}.prow .del{grid-row:1;grid-column:4}.prow .gsel{grid-row:2}}
+.phead{display:grid;grid-template-columns:28px 32px minmax(0,1fr) auto auto;gap:8px;padding:0 8px;font:600 13px Inter,sans-serif;color:var(--fm);text-transform:uppercase;letter-spacing:.4px}
+@media(max-width:560px){.prow{grid-template-columns:22px 28px minmax(0,1fr) auto auto;gap:6px}.phead{display:none}}
 .pick{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(min-width:900px){.pick{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:360px}
@@ -172,6 +184,29 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .tile.on{outline:3px solid var(--lime);outline-offset:-3px}
 .tile.on::after{content:"✓";position:absolute;top:4px;right:6px;width:20px;height:20px;background:var(--lime);color:#0b1016;font:700 13px/20px Inter,sans-serif;border-radius:2px}
 .tile em{font-style:normal;font:600 11px Inter,sans-serif;text-transform:none;background:var(--fi);color:#0b1016;padding:1px 6px;border-radius:2px}
+.tch button{min-height:170px}
+.cur{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.cur div{display:flex;align-items:center;gap:8px;background:var(--f1);padding:8px 10px;border-left:3px solid var(--fl)}
+.cur div.has{border-left-color:var(--lime)}
+.cur .nb b{font:700 18px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase}
+.cur .nb small{color:var(--fm)}
+.tback{margin-bottom:12px;font:700 16px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.indbar{position:sticky;top:112px;z-index:1;background:linear-gradient(100deg,#253a18,#141c25 70%);border-left:4px solid var(--lime);padding:12px 14px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.indbar[hidden]{display:none}
+.indbar .who small{display:block;font:600 13px Inter,sans-serif;color:var(--fm)}
+.indbar .who b{display:block;font:700 clamp(30px,7vw,42px)/1 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;color:var(--fi)}
+.indbar .who b span{color:var(--lime)}
+.ichips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.ichips button{flex:none;min-height:38px;font-size:14px;padding:0 10px;display:flex;align-items:center;gap:6px;background:var(--f0)!important}
+.ichips button.has{border-color:var(--lime)!important}
+.ichips button[aria-current=true]{background:var(--lime)!important;color:#0b1016!important;font-weight:700}
+.tile.mine{outline:3px solid var(--lime);outline-offset:-3px}
+.tile.mine::after{content:"✓";position:absolute;top:4px;right:6px;width:20px;height:20px;background:var(--lime);color:#0b1016;font:700 13px/20px Inter,sans-serif;border-radius:2px}
+.tile.taken{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.tile.shake{animation:shake .35s}
+#tMap.fwdi{animation:inR .32s cubic-bezier(.2,.8,.2,1) both}
+#indWho.pop{animation:pop .35s ease}
 .selp{background:var(--f1);border-top:3px solid var(--lime);padding:14px;align-self:start;position:sticky;top:130px}
 .selp h4{margin:0;font:700 22px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase}
 .selp h4 span{color:var(--lime)}
@@ -199,7 +234,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 </style>
 <div class="cfgw off" id="cfgw" role="dialog" aria-modal="true" aria-labelledby="cfgT">
   <div class="ctop"><div class="cin">
-    <div class="cbar"><h1 id="cfgT">Configurar <span>campeonato</span></h1><button class="cx" type="button" id="xCfg" aria-label="Fechar e ver o campeonato">✕</button></div>
+    <div class="cbar"><button class="mh" type="button" id="cfgHome">◀ Menu</button><h1 id="cfgT">Configurar <span>campeonato</span></h1><button class="cx" type="button" id="xCfg" aria-label="Fechar e ver o campeonato">✕</button></div>
     <nav class="steps" id="steps" aria-label="Passos da configuração">
       <button type="button" data-st="0"><i>1</i>Modo</button>
       <button type="button" data-st="1"><i>2</i>Participantes</button>
@@ -223,36 +258,54 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 
     <section class="pane" data-p="1">
       <h2>Participantes</h2>
-      <p class="lead">Quem vai jogar e com qual time. Pode deixar o time em branco e sortear no próximo passo.</p>
+      <p class="lead">Quem vai jogar? Coloque só o nome de cada pessoa. Os times são escolhidos no próximo passo.</p>
       <div class="stepper"><button type="button" id="tMinus" aria-label="Menos um participante">−</button><b id="tCount">0</b><span>participantes</span><button type="button" id="tPlus" aria-label="Mais um participante">+</button></div>
-      <div class="phead" id="phead"><span>#</span><span></span><span>Jogador</span><span>Time</span><span id="pheadG"></span><span></span></div>
+      <div class="phead" id="phead"><span>#</span><span></span><span>Nome do participante</span><span id="pheadG"></span><span></span></div>
       <div class="plist" id="plist"></div>
       <datalist id="clubs"></datalist>
     </section>
 
     <section class="pane" data-p="2">
-      <h2>Escolha de times</h2>
-      <p class="lead">Selecione os times que vão entrar no sorteio, como na tela de escolha do FIFA. Depois sorteie entre os participantes.</p>
-      <div class="pick">
-        <div>
-          <div class="cats" id="dbCat"><button type="button" data-cat="c">Clubes</button><button type="button" data-cat="n">Seleções</button></div>
-          <div class="lnav"><button type="button" id="lPrev" aria-label="Liga anterior">◀</button><div><b id="lName"></b><small id="lSub"></small></div><button type="button" id="lNext" aria-label="Próxima liga">▶</button></div>
-          <div class="eds" id="dbEd"></div>
-          <div class="srch"><input id="dbq" type="search" placeholder="Buscar time" aria-label="Buscar time"><button type="button" id="dbAll">Selecionar todos</button><button type="button" id="dbNone">Desmarcar todos</button></div>
-          <div class="tiles" id="tiles"></div>
+      <div id="tChoice">
+        <h2>Times</h2>
+        <p class="lead">Como cada participante vai ganhar o seu time?</p>
+        <div class="modes tch">
+          <button type="button" id="chRand"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><rect x="2" y="2" width="24" height="24" rx="3"/><rect x="14" y="8" width="24" height="18" rx="3" fill="#0b1016"/></g><g fill="#a6f43c"><circle cx="20" cy="14" r="2"/><circle cx="32" cy="20" r="2"/><circle cx="26" cy="17" r="2"/></g></svg><b>Times aleatórios</b><small>Escolha os times que entram no sorteio e o app distribui entre a galera</small></button>
+          <button type="button" id="chInd"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="#a6f43c" stroke-width="2"><circle cx="11" cy="9" r="5"/><path d="M2 26c1-6 5-9 9-9s8 3 9 9"/><path d="M27 4l9 2.5V13c0 6-4 9.5-9 11-5-1.5-9-5-9-11V6.5z"/></g></svg><b>Escolha individual</b><small>Cada participante escolhe o seu time, um de cada vez</small></button>
         </div>
-        <aside class="selp">
-          <h4>Selecionados <span id="poolN">0</span></h4>
-          <p id="poolHint"></p>
-          <div class="chips" id="chips"></div>
-          <div class="sbtn">
-            <button type="button" class="cta" id="draw">🎲 Sortear para os participantes</button>
-            <button type="button" id="order">Distribuir na ordem</button>
-            <button type="button" id="fillR">Completar com times aleatórios desta lista</button>
-            <button type="button" class="ghost" id="poolClr">Desmarcar tudo (todas as listas)</button>
+        <h3 id="curH">Times atuais</h3>
+        <div class="cur" id="curList"></div>
+      </div>
+      <div id="tMap" hidden>
+        <button type="button" class="tback" id="tBack">◀ Voltar às opções</button>
+        <div class="indbar" id="indBar">
+          <div class="who"><small id="indStep"></small><b id="indWho"></b></div>
+          <div class="ichips" id="indChips"></div>
+          <p class="msg" id="indMsg" role="status"></p>
+        </div>
+        <h2 id="mapT">Escolha de times</h2>
+        <p class="lead" id="mapL"></p>
+        <div class="pick" id="pickW">
+          <div>
+            <div class="cats" id="dbCat"><button type="button" data-cat="c">Clubes</button><button type="button" data-cat="n">Seleções</button></div>
+            <div class="lnav"><button type="button" id="lPrev" aria-label="Liga anterior">◀</button><div><b id="lName"></b><small id="lSub"></small></div><button type="button" id="lNext" aria-label="Próxima liga">▶</button></div>
+            <div class="eds" id="dbEd"></div>
+            <div class="srch"><input id="dbq" type="search" placeholder="Buscar time" aria-label="Buscar time"><button type="button" id="dbAll">Selecionar todos</button><button type="button" id="dbNone">Desmarcar todos</button></div>
+            <div class="tiles" id="tiles"></div>
           </div>
-          <p class="msg" id="drawMsg" role="status"></p>
-        </aside>
+          <aside class="selp" id="selp">
+            <h4>Selecionados <span id="poolN">0</span></h4>
+            <p id="poolHint"></p>
+            <div class="chips" id="chips"></div>
+            <div class="sbtn">
+              <button type="button" class="cta" id="draw">🎲 Sortear para os participantes</button>
+              <button type="button" id="order">Distribuir na ordem</button>
+              <button type="button" id="fillR">Completar com times aleatórios desta lista</button>
+              <button type="button" class="ghost" id="poolClr">Desmarcar tudo (todas as listas)</button>
+            </div>
+            <p class="msg" id="drawMsg" role="status"></p>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -317,7 +370,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 </style>
 <div class="cfgw off" id="libw" role="dialog" aria-modal="true" aria-labelledby="libT">
   <div class="ctop"><div class="cin">
-    <div class="cbar"><h1 id="libT">Meus <span>campeonatos</span></h1><button class="cx" type="button" id="xLib" aria-label="Fechar">✕</button></div>
+    <div class="cbar"><button class="mh" type="button" id="libHome">◀ Menu</button><h1 id="libT">Meus <span>campeonatos</span></h1><button class="cx" type="button" id="xLib" aria-label="Fechar">✕</button></div>
     <nav class="steps" id="ltabs" aria-label="Seções"><button type="button" data-lt="0"><i>▶</i>Campeonatos</button><button type="button" data-lt="1"><i>▶</i>Histórico</button></nav>
   </div></div>
   <div class="cin">
@@ -394,6 +447,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
 </style>
 <div class="fx off" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxT"><div class="fxb"><h3 id="fxT">Sorteio <span>dos times</span></h3><div id="fxList"></div><button type="button" class="cta" id="fxOk" disabled>Sorteando…</button></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div class="bye off" id="bye" role="dialog" aria-modal="true" aria-labelledby="byeT"><div><h2 id="byeT">Até a <span>próxima!</span></h2><p>Seus campeonatos estão salvos neste aparelho. Para fechar o app, deslize ele para cima na lista de apps abertos.</p><button type="button" id="byeBack">Voltar ao menu</button></div></div>
 
 <style>
 .hub{position:sticky;top:0;z-index:10;background:rgba(11,16,22,.96);border-bottom:2px solid var(--lime);backdrop-filter:blur(6px)}
@@ -401,7 +455,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
 .hub nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 .hub nav a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;font:700 16px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--fm);text-decoration:none;background:var(--f1);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .hub nav a:hover,.hub nav a:focus-visible{background:var(--lime);color:#0b1016;outline:none}
-.hub .open.hb{background:var(--lime);color:#0b1016;border:0;width:44px;padding:0;font-size:18px}
+.hub .open.hb{background:var(--lime);color:#0b1016;border:0;padding:0 12px;font-size:16px}
 .hub .open{flex:none;background:var(--f2);color:var(--fi);border:1px solid var(--fl);border-radius:4px;font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .hero{background:var(--f0);color:var(--fi);padding:28px 0 26px;position:relative;overflow:hidden;background-image:linear-gradient(115deg,rgba(166,244,60,.10) 0 30%,transparent 30%),linear-gradient(115deg,transparent 0 62%,rgba(255,255,255,.035) 62% 70%,transparent 70%)}
 .hero .kick{font:700 15px "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--lime);margin:0 0 6px}
@@ -414,7 +468,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.15)}
 .stats span{font-size:13px;color:var(--fm)}
 </style>
 <div class="hub"><div class="wrap">
-  <button class="open hb" id="goHome" type="button" aria-label="Início">TQ</button>
+  <button class="open hb" id="goHome" type="button">◀ Menu</button>
   <nav aria-label="Seções">
     <a href="#groups">Jogos</a>
     <a href="#tabela" id="navTab">Classificação</a>
@@ -536,7 +590,7 @@ tr.out td{opacity:.6}
 .locked .row .t{opacity:.55}.locked input{opacity:.5}
 .swipe{font-size:13px;color:var(--fm);margin:8px 0 0}
 @media(min-width:1000px){.swipe{display:none}}
-@media(max-width:560px){.hub .lbl{display:none}.hub .open{width:44px;padding:0}.game{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:8px 6px;gap:6px}.game .nb b{font-size:16px}.score input{width:38px}.hub nav a{padding:0 12px;font-size:15px}}
+@media(max-width:560px){.hub .lbl{display:none}.hub .open:not(.hb){width:44px;padding:0}.game{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:8px 6px;gap:6px}.game .nb b{font-size:16px}.score input{width:38px}.hub nav a{padding:0 12px;font-size:15px}}
 </style>
 <section class="ko" id="koSec">
   <div class="wrap" id="chave">
@@ -927,13 +981,38 @@ function drawDB(){
   $('dbEd').innerHTML=`<button type="button" data-ed="all" aria-pressed="${DBV.ed==='all'}">Todas as Copas</button>`+Object.entries(ED).map(([k,n])=>`<button type="button" data-ed="${k}" aria-pressed="${DBV.ed===k}">${n}</button>`).join('');
   drawTiles();$('lSub').textContent=`${sub} · ${dbList().length} times`;
 }
+const TV={mode:null,cur:0};
+const pname=(t,i)=>t.p||('Participante '+(i+1));
 function drawTiles(){
-  const L=dbList(),pool=new Set(S.pool.map(norm)),who={};S.teams.forEach(t=>{if(t.n)who[norm(t.n)]=t.p||'em uso'});
+  const L=dbList(),pool=new Set(S.pool.map(norm)),who={},ind=TV.mode==='ind',me=S.teams[TV.cur];
+  S.teams.forEach((t,i)=>{if(t.n)who[norm(t.n)]={t,i}});
   const sub=e=>e.t==='c'?(e.ct?flag(e.ct)+' ':'')+LG[e.lg][0]:e.ed.map(x=>"'"+x).join(' ');
-  $('tiles').innerHTML=L.map(e=>{const k=norm(e.n),on=pool.has(k);return `<button type="button" class="tile${on?' on':''}" data-club="${esc(e.n)}" aria-pressed="${on}">${badge(e.n,40)}<span>${esc(e.n)}</span><small>${esc(sub(e))}</small>${who[k]?`<em>${esc(who[k])}</em>`:''}</button>`}).join('')||'<p class="hint2">Nenhum time encontrado.</p>';
+  $('tiles').innerHTML=L.map(e=>{const k=norm(e.n),w=who[k];
+    const on=ind?false:pool.has(k),mine=ind&&w&&w.t===me,taken=ind&&w&&w.t!==me;
+    return `<button type="button" class="tile${on?' on':''}${mine?' mine':''}${taken?' taken':''}" data-club="${esc(e.n)}" aria-pressed="${on||mine}">${badge(e.n,40)}<span>${esc(e.n)}</span><small>${esc(sub(e))}</small>${w?`<em>${esc(pname(w.t,w.i))}</em>`:''}</button>`}).join('')||'<p class="hint2">Nenhum time encontrado.</p>';
   $('dbAll').disabled=!L.length||L.every(e=>pool.has(norm(e.n)));$('dbNone').disabled=!L.some(e=>pool.has(norm(e.n)));
-  drawPool();
+  drawPool();if(ind)drawInd();
 }
+function drawInd(){
+  const n=S.teams.length,me=S.teams[TV.cur],done=S.teams.filter(t=>t.n).length;
+  $('indStep').textContent=done===n?`Todos os ${n} participantes já têm time ✓ · toque num nome para trocar`:`Participante ${TV.cur+1} de ${n} · ${done} com time`;
+  $('indWho').innerHTML=`Time de <span>${esc(pname(me,TV.cur))}</span>`;
+  $('indChips').innerHTML=S.teams.map((t,i)=>`<button type="button" data-who="${i}" class="${t.n?'has':''}" aria-current="${i===TV.cur}">${badge(t.n||pname(t,i),18)}${esc(pname(t,i))}</button>`).join('');
+  const c=$('indChips').querySelector('[aria-current=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
+}
+function drawCur(){
+  const any=S.teams.some(t=>t.n);$('curH').style.display=any?'':'none';
+  $('curList').innerHTML=any?S.teams.map((t,i)=>`<div class="${t.n?'has':''}">${badge(t.n||pname(t,i),26)}<span class="nb"><b>${esc(pname(t,i))}</b><small>${t.n?esc(t.n):'sem time'}</small></span></div>`).join(''):'';
+}
+function setTMode(m){TV.mode=m;$('tChoice').hidden=!!m;$('tMap').hidden=!m;
+  if(m){const ind=m==='ind';$('indBar').hidden=!ind;$('selp').style.display=ind?'none':'';$('pickW').style.gridTemplateColumns=ind?'minmax(0,1fr)':'';
+    $('dbAll').style.display=$('dbNone').style.display=ind?'none':'';
+    $('mapT').textContent=ind?'Escolha individual':'Times aleatórios';
+    $('mapL').textContent=ind?'Toque no time do participante em destaque. Depois o app passa para o próximo.':'Selecione os times que entram no sorteio (pelo menos um por participante) e toque em “Sortear”.';
+    if(ind){const f=S.teams.findIndex(t=>!t.n);TV.cur=f<0?0:f}
+    drawDB();const p=$('tMap');p.classList.remove('fwdi');void p.offsetWidth;p.classList.add('fwdi')}
+  else drawCur();
+  $('cfgw').scrollTop=0}
 function drawPool(){
   const n=S.teams.length,p=S.pool.length;
   $('poolN').textContent=p;
@@ -945,7 +1024,7 @@ function drawPlist(){
   const c=S.cfg,n=S.teams.length,st=state(),showG=c.mode==='gk'&&c.g>1,gOf={};st.gs.forEach((ids,gi)=>ids.forEach(id=>gOf[id]=gi));
   const gopts=gi=>Array.from({length:c.g},(_,i)=>`<option value="${i}"${i===gi?' selected':''}>${String.fromCharCode(65+i)}</option>`).join('');
   $('pheadG').textContent=showG?'Grupo':'';
-  $('plist').innerHTML=S.teams.map((t,i)=>`<div class="prow${t.n?' has':''}"><span class="no">${i+1}</span><span data-b="${t.id}" class="bd">${badge(t.n||t.p,28)}</span><input class="pp" data-pp="${t.id}" value="${esc(t.p||'')}" maxlength="24" placeholder="Nome do jogador" aria-label="Jogador ${i+1}"><input class="tt" data-team="${t.id}" value="${esc(t.n||'')}" maxlength="28" list="clubs" placeholder="Time (ou sorteie)" aria-label="Time do jogador ${i+1}">${showG?`<select class="gsel" data-tg="${t.id}" aria-label="Grupo">${gopts(gOf[t.id])}</select>`:'<span></span>'}<button type="button" class="del" data-del="${t.id}" aria-label="Retirar participante ${i+1}" ${n<=4?'disabled':''}>✕</button></div>`).join('');
+  $('plist').innerHTML=S.teams.map((t,i)=>`<div class="prow${t.n?' has':''}"><span class="no">${i+1}</span><span data-b="${t.id}" class="bd">${badge(t.n||t.p,28)}</span><input class="pp" data-pp="${t.id}" value="${esc(t.p||'')}" maxlength="24" placeholder="Nome do participante ${i+1}" aria-label="Participante ${i+1}">${showG?`<select class="gsel" data-tg="${t.id}" aria-label="Grupo">${gopts(gOf[t.id])}</select>`:'<span></span>'}<button type="button" class="del" data-del="${t.id}" aria-label="Retirar participante ${i+1}" ${n<=4?'disabled':''}>✕</button></div>`).join('');
   $('tCount').textContent=n;$('tMinus').disabled=n<=4;$('tPlus').disabled=n>=64;
 }
 function drawRules(){
@@ -981,9 +1060,9 @@ function drawCfg(){
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function leave(el,cls,ms,cb){if(RM()){el.classList.add('off');cb&&cb();return}el.classList.add(cls);setTimeout(()=>{el.classList.remove(cls);el.classList.add('off');cb&&cb()},ms)}
 function enterMain(){const b=document.body;b.classList.remove('enter');void b.offsetWidth;b.classList.add('enter');setTimeout(()=>b.classList.remove('enter'),900)}
-function openCfg(){drawCfg();$('cfgw').classList.remove('off');$('cfgw').scrollTop=0;document.body.style.overflow='hidden'}
+function openCfg(){TV.mode=null;drawCfg();setTMode(null);$('cfgw').classList.remove('off');$('cfgw').scrollTop=0;document.body.style.overflow='hidden'}
 function closeCfg(){firstRun=false;save();leave($('cfgw'),'leave',250,()=>{document.body.style.overflow='';window.scrollTo({top:0,behavior:'instant'});enterMain()})}
-function go(s){const n=Math.max(0,Math.min(3,s)),dir=n>=STEP?'fwd':'back';STEP=n;drawCfg();document.querySelectorAll('.pane').forEach(p=>p.classList.remove('fwd','back'));const p=document.querySelector(`.pane[data-p="${STEP}"]`);void p.offsetWidth;p.classList.add(dir);$('cfgw').scrollTop=0}
+function go(s){const n=Math.max(0,Math.min(3,s)),dir=n>=STEP?'fwd':'back';if(n===2&&STEP!==2)TV.mode=null;STEP=n;drawCfg();setTMode(TV.mode);document.querySelectorAll('.pane').forEach(p=>p.classList.remove('fwd','back'));const p=document.querySelector(`.pane[data-p="${STEP}"]`);void p.offsetWidth;p.classList.add(dir);$('cfgw').scrollTop=0}
 function full(){fixCfg();drawMain();if(!$('cfgw').classList.contains('off'))drawCfg()}
 function change(fn,keepKo){snap();fn();if(!keepKo)S.ko={};save();full()}
 function addP(){if(S.teams.length>=64)return;S.seq=(S.seq||S.teams.length)+1;S.teams.push({id:'t'+S.seq,p:'',n:''})}
@@ -1058,7 +1137,7 @@ document.addEventListener('input',e=>{const el=e.target;
     const box=el.closest('.score')||el.closest('.m');if(box){const done=el.closest('.game')?el.closest('.game').classList.contains('done'):[...box.querySelectorAll('.row>input')].every(i=>i.value!=='');if(done){box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash')}}}
   else if(el.dataset.team||el.dataset.pp){const id=el.dataset.team||el.dataset.pp,t=T(id);
     if(el.dataset.team)t.n=el.value.trim();else t.p=el.value.trim();
-    const b=document.querySelector(`[data-b="${id}"]`);if(b)b.innerHTML=badge(t.n||t.p,28);el.closest('.prow').classList.toggle('has',!!t.n);
+    const b=document.querySelector(`[data-b="${id}"]`);if(b)b.innerHTML=badge(t.n||t.p,28);const pr=el.closest('.prow');if(pr)pr.classList.toggle('has',!!t.n);
     save();drawMain();drawTiles()}
   else if(el.id==='cName'){S.name=el.value;save();render()}
   else if(el.id==='dbq'){drawTiles();$('lSub').textContent=`${views()[DBV.i][2]} · ${dbList().length} times`}
@@ -1087,7 +1166,16 @@ $('dbEd').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('libw').classList.contains('off')){closeLib();return}if($('cfgw').classList.contains('off'))return;
   if(e.key==='Escape')closeCfg();
   if(STEP===2&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowLeft'){DBV.i--;drawDB()}if(e.key==='ArrowRight'){DBV.i++;drawDB()}}});
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-club]');if(!b)return;const c=b.dataset.club,k=norm(c);snap();
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-club]');if(!b)return;const c=b.dataset.club,k=norm(c);
+  if(TV.mode==='ind'){const me=S.teams[TV.cur],ow=S.teams.find(x=>norm(x.n)===k);
+    if(ow&&ow!==me){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('indMsg').textContent=`${c} já é de ${pname(ow,S.teams.indexOf(ow))}.`;return}
+    snap();me.n=ow===me?'':c;save();drawMain();
+    $('indMsg').textContent=me.n?`${pname(me,TV.cur)} vai de ${c}!`:`${pname(me,TV.cur)} ficou sem time.`;
+    if(me.n){const n=S.teams.length;let nx=-1;for(let s=1;s<=n;s++){const q=(TV.cur+s)%n;if(!S.teams[q].n){nx=q;break}}
+      if(nx>=0){setTimeout(()=>{TV.cur=nx;drawTiles();const w=$('indWho');w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')},RM()?0:450)}
+      else $('indMsg').textContent=`${pname(me,TV.cur)} vai de ${c}! Todos já têm time — toque em “Próximo ▶” para as regras.`}
+    drawTiles();const nb=[...document.querySelectorAll('#tiles .tile')].find(x=>x.dataset.club===c);if(nb)nb.classList.add('pop');return}
+  snap();
   if(S.pool.some(x=>norm(x)===k))S.pool=S.pool.filter(x=>norm(x)!==k);else S.pool.push(c);save();drawTiles();
   const nb=[...document.querySelectorAll('#tiles .tile')].find(x=>x.dataset.club===c);if(nb)nb.classList.add('pop')});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;snap();S.pool=S.pool.filter(x=>x!==b.dataset.rm);save();drawTiles()});
@@ -1111,6 +1199,10 @@ $('draw').addEventListener('click',()=>{const P=shuffle(S.pool);if(P.length<S.te
     if(locked.size===L.length){clearInterval(tick);ok.disabled=false;ok.textContent='Fechar'}},fast?0:700+i*320));
   say('Times sorteados! Veja quem ficou com cada um em “Participantes”.')});
 $('fxOk').addEventListener('click',()=>$('fx').classList.add('off'));
+$('chRand').addEventListener('click',()=>setTMode('rand'));
+$('chInd').addEventListener('click',()=>setTMode('ind'));
+$('tBack').addEventListener('click',()=>setTMode(null));
+$('indChips').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;TV.cur=+b.dataset.who;$('indMsg').textContent='';drawTiles()});
 $('order').addEventListener('click',()=>assign(false));
 $('shufG').addEventListener('click',()=>change(()=>{const g=S.cfg.g;S.grp={};shuffle(S.teams.map(t=>t.id)).forEach((id,i)=>S.grp[id]=i%g)}));
 $('shufKo').addEventListener('click',()=>change(()=>{S.teams=shuffle(S.teams)}));
@@ -1137,6 +1229,10 @@ $('hNew').addEventListener('click',()=>{const b=blank();hideHome();addChamp(b)})
 $('hCont').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'instant'});hideHome(enterMain)});
 $('hLib').addEventListener('click',()=>{hideHome();openLib()});
 $('goHome').addEventListener('click',showHome);
+$('cfgHome').addEventListener('click',()=>{firstRun=false;save();$('cfgw').classList.add('off');showHome()});
+$('libHome').addEventListener('click',()=>{$('libw').classList.add('off');showHome()});
+$('hExit').addEventListener('click',()=>{save();try{window.close()}catch(e){}$('bye').classList.remove('off')});
+$('byeBack').addEventListener('click',()=>$('bye').classList.add('off'));
 full();
 showHome();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$|netlify\.app$|pages\.dev$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
