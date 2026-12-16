@@ -15,6 +15,8 @@ O primeiro modelo é a **Copa DM**: um painel interativo para campeonatos entre 
 - **Escudos:** clubes com escudo nas cores do time e sigla; seleções com a bandeira.
 - **Fase de grupos:** tabela ao vivo de cada grupo (vitória 3, empate 1; desempate por vitórias, saldo, gols pró e confronto direto). Se a vaga não fecha por grupo, entram os melhores colocados seguintes.
 - **Chaveamento completo:** resumo dos grupos e mata-mata espelhado até a Grande Final no centro, com pênaltis em caso de empate e folgas quando o número de times não fecha a chave.
+- **Meus campeonatos:** vários campeonatos salvos, nova edição com as mesmas pessoas (times em branco para sortear), galeria de campeões e ranking geral por jogador (títulos, vices, jogos, vitórias, gols e aproveitamento), além de backup em texto para guardar ou levar para outro aparelho.
+- **Visual no estilo FIFA 15** na configuração e no campeonato: placares no estilo de transmissão, tabela e chaveamento escuros com destaque verde-limão.
 - **Desfazer, apagar placares e começar do zero.** Os dados ficam salvos no navegador do aparelho.
 
 ## Como usar
